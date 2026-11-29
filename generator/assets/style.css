@@ -1,6 +1,6 @@
 /* Wahl Optik, Beispielentwurf von NiWa Solutions (29.11.2026). Kundenbranding: Rot, Schwarz, Weiß, Lato.
    Lato selbst gehostet (SIL Open Font License 1.1, siehe fonts/OFL-Lato.txt).
-   Farbregel (WCAG 2.2 AA): Logo-Rot #FF0000 erreicht auf Weiß nur 4,0:1. Es steht deshalb nur im Logosiegel,
+   Farbregel (WCAG 2.2 AA): Logo-Rot #FF0000 erreicht auf Weiß nur 4,0:1. Es steht deshalb nur im Logosiegel, in großer Schrift,
    als Linie oder Fläche ohne Text und als große Schrift auf Schwarz (4,87:1). Für Text, Links und Buttons auf Hell
    nutzen wir das Rot #C40000 aus dem heutigen Theme (--red-deep): 6,27:1 auf Weiß, Weiß auf #C40000 ebenso. */
 @font-face{font-family:Lato;src:url(fonts/lato-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -291,3 +291,18 @@ h1,h2,h3{hyphens:auto;-webkit-hyphens:auto}
 .weitere-kurz{color:var(--grau);margin-top:1rem}
 .bewertung{margin-top:-1rem;margin-bottom:2rem}
 .team-fotos{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+/* Runde 3: Stil durch Reduktion. Heller Grund, Rot als einzige Akzentfarbe, Schwarz nur Kopf und Fuß.
+   Rot #FF0000 in der H1 ist große Schrift (ab 24 px fett): 4,0:1 auf Weiß erfüllt AA für große Schrift (3:1). */
+.hero{background:var(--weiss);color:var(--tinte);border-bottom:1px solid var(--linie)}
+.hero .lead{color:var(--tinte)}
+.hero .h1-ort{color:var(--grau)}
+.hero h1{color:var(--schwarz)}
+.hero :focus-visible{outline-color:var(--schwarz)}
+.hero-fakten{border-top-color:var(--linie)}
+.hero-fakten>div{border-bottom-color:var(--linie)}
+.hero-fakten dt{color:var(--grau)}
+.cta-band{background:var(--hell);color:var(--tinte);border-top:6px solid var(--rot)}
+.cta-band p{color:var(--grau)}
+.cta-band :focus-visible{outline-color:var(--schwarz)}
+.l-kachel{display:flex;flex-direction:column;gap:.4rem;height:100%;padding:1.5rem;background:#fff;border-left:4px solid var(--linie)}
+.l-t-ohne{text-decoration:none!important}

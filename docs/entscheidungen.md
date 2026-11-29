@@ -27,3 +27,9 @@ Stand 29.11.2026, NiWa Solutions.
 * Inhalte hell: Seitenköpfe und "Warum Wahl Optik" auf Hell, Schwarz nur für Kopfzeile, Startbild, Abschlussband und Fuß.
 * Team-Abschnitt auf der Startseite, Markenliste um die 27 Marken der Logowand ergänzt (als Schriftzug), Glasmarken Shamir und Visall.
 * Neue Platzhalter: Startbild-Foto, Google-Bewertung als Text, Myopie-Management, Kontaktlinsen nachbestellen, Social Media, Einzugsgebiet.
+
+## Runde 3, finale Empfehlungen der Marktanalyse (29.11.2026)
+* Stil durch Reduktion: Startbild und Abschlussband auf hellem Grund, Rot als einzige Akzentfarbe, Schwarz nur in Kopfzeile und Fuß.
+* Rot #FF0000 zusätzlich in der zweiten Zeile der H1 auf Weiß: große Schrift (mindestens 24 px fett), dafür reicht 3:1, erreicht 4,0:1. Für normalen Text bleibt #C40000.
+* Myopie-Management als Leistungskachel nur mit Platzhalter, weil auf wahl-optik.de nicht belegt (Suche nach "Myopie" und "Kurzsicht" ohne Treffer).
+* Angebotsplatzhalter fragen nach dem Anlass (zum Beispiel Schulstart, Sommer, neue Kollektion).

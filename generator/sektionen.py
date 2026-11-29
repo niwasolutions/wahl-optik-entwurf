@@ -45,10 +45,10 @@ def hero_start():
     return f'''<section class="hero" aria-labelledby="titel">
 <div class="wrap hero-raster">
   <div class="hero-text">
-    <p class="eyebrow eyebrow-hell">Schärfer geht's nicht!</p>
+    <p class="eyebrow">Schärfer geht's nicht!</p>
     <h1 id="titel"><span class="h1-ort">Wahl Optik, Ihr Optiker in Ochsenhausen</span> Brillen mit Stil.<br><span class="rot">Beratung mit Zeit.</span></h1>
     <p class="lead">Ausgesuchte Fassungen, präzise Gläser aus der eigenen Werkstatt und eine Beratung, die sich nach Ihnen richtet. Für Ochsenhausen, Biberach, Laupheim und Umgebung.</p>
-    {aktionen("./", hell=True)}
+    {aktionen("./")}
   </div>
   <div class="hero-bild">
     {brillen_grafik()}
@@ -107,12 +107,19 @@ LEISTUNGEN = [
     ("kontaktlinsen/", "Kontaktlinsen", "Von der ersten Anpassung bis zur regelmäßigen Versorgung, auch zum Probetragen."),
     ("kinderbrillen/", "Kinderbrillen", "Leicht, praktisch und sicher. Ausgesucht gemeinsam mit Ihrem Kind."),
     ("low-vision/", "Low Vision", "Beratung bei Sehbehinderung, mit vergrößernden Sehhilfen und Tipps zur Beleuchtung."),
+    ("kinderbrillen/#kasse-h", "Myopie-Management", "MYOPIE"),
 ]
 
 
 def leistungen_raster(pre, titel="Was wir für Ihre Augen tun"):
-    lis = "".join(f'<li><a href="{pre}{p}"><span class="l-nr" aria-hidden="true">{i + 1:02d}</span><span class="l-t">{t}</span><span class="l-b">{b}</span></a></li>'
-                  for i, (p, t, b) in enumerate(LEISTUNGEN))
+    lis = ""
+    for i, (p, t, b) in enumerate(LEISTUNGEN):
+        if b == "MYOPIE":
+            # Auf wahl-optik.de nicht belegt: nur als Platzhalter, kein Link-Versprechen
+            lis += f'<li><div class="l-kachel"><span class="l-nr" aria-hidden="true">{i + 1:02d}</span><span class="l-t l-t-ohne">{t}</span><span class="l-b">{ph("Wird Myopie-Management angeboten, etwa spezielle Gläser oder Kontaktlinsen gegen fortschreitende Kurzsichtigkeit bei Kindern? Nur nennen, wenn ja.")}</span></div></li>'
+            continue
+        lis += f'<li><a href="{pre}{p}"><span class="l-nr" aria-hidden="true">{i + 1:02d}</span><span class="l-t">{t}</span><span class="l-b">{b}</span></a></li>'
+
     return f'''<section class="abschnitt abschnitt-hell" aria-labelledby="leistungen-h">
 <div class="wrap">
   <p class="eyebrow">Leistungen</p>
@@ -134,7 +141,7 @@ def angebote_raster(pre, startseite=True):
             bed = esc(a["bedingungen"]) if a.get("bedingungen") else ph("Bedingungen")
         else:
             t = esc(a.get("beispiel", "Aktion"))
-            tx = "<p>" + ph(f'Echte Aktion statt Beispiel: Titel, Preis oder Vorteil, Laufzeit und Bedingungen ({esc(a.get("beispiel", ""))})') + "</p>"
+            tx = "<p>" + ph(f'Echte Aktion statt Beispiel: Anlass (zum Beispiel Schulstart, Sommer, neue Kollektion), Titel, Preis oder Vorteil, Laufzeit und Bedingungen ({esc(a.get("beispiel", ""))})') + "</p>"
             bis, bed = "Laufzeit folgt", "Bedingungen folgen"
         karten += f'<li class="angebot"><p class="a-label">Aktion</p><h3>{t}</h3>{tx}<p class="a-meta">{bis}<br>{bed}</p></li>'
     ein = esc(d["einleitung"]) if d.get("einleitung") else "Wechselnde Aktionen rund um Brille, Sonnenbrille und Kontaktlinse. Fragen Sie auch im Geschäft nach, was gerade läuft."
@@ -208,7 +215,7 @@ def cta_band(pre, titel="Ihre neue Brille beginnt mit einem Gespräch", text="Ko
     return f'''<section class="cta-band" aria-labelledby="cta-h">
 <div class="wrap cta-raster">
   <div><h2 id="cta-h">{titel}</h2><p>{text}</p></div>
-  {aktionen(pre, hell=True)}
+  {aktionen(pre)}
 </div>
 </section>'''
 
