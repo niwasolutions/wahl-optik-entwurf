@@ -54,3 +54,14 @@ Stand 29.11.2026, NiWa Solutions.
 * Datenschutzvorlage: Abschnitt Terminanfrage entfernt, stattdessen Platzhalter zu Anruf und E-Mail.
 * Reiter Angebote komplett entfernt (Seite, Navigation, Startseiten-Abschnitt, Fußzeile, Sitemap, `inhalte/angebote.json`, Pages-CMS-Eintrag, Platzhalter). Begründung: Angebote werden aktuell nicht gepflegt; veraltete Aktionen würden mehr schaden als nützen. JSON-LD war nicht betroffen.
 * Neue Prüfung `a11y-test/links.js`: alle internen Links und Anker, läuft auch in der GitHub Action.
+
+## Runde 5: alte Seite als Vorbild, mehr Inhaltstiefe (29.11.2026)
+
+* Startseite folgt Abschnitten und Reihenfolge von wahl-optik.de: Bühne mit Claim, Meister-Abschnitt, Einleitung, vier Kacheln, Kontakt. Abgleich jeder alten Seite in docs/abgleich-alt-neu.md.
+* Inhalte der alten Seite vollständig und sinngemäß übernommen, modernisiert, nichts ergänzt. FAQ nur aus belegten Aussagen.
+* Navigation wie alt: Über uns, Leistungen, Optik (Untermenü mit sechs Seiten), Kontakt. Neue Übersichtsseite optik/.
+* Gläser: Übersicht mit Sprungmarken, vier Detailabschnitte mit eigener schematischer Grafik der Sehbereiche (keine Herstellergrafik), Glasmarken als Schriftzug ohne Links, weil die alte Seite nicht verlinkt.
+* Marken wie auf der alten Seite: vier vorgestellte Marken plus Jaguar und Converse mit eigener Seite, dazu Schriftzug-Wand mit 27 Marken. Quellen in docs/marken-quellen.md.
+* Keine feste Leiste unten. Navigation scrollt mit (nicht klebend). Ein schwebender Anrufknopf unten rechts erscheint nur, wenn kein Telefonlink (Kopf, Bühne, Anrufaufrufe, Kontakt) im Bild ist. Ohne JavaScript erscheint er nie, das Telefon steht dann im Kopf. Reduzierte Bewegung wird beachtet.
+* Anrufaufrufe im Kontext der Abschnitte. Anfahrt nur in der Bühne, im Besuchsblock der Startseite und auf Kontakt.
+* Fotos der alten Seite nur als Bildfläche "Foto von wahl-optik.de, Rechte klären", nicht eingebunden.

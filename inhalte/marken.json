@@ -1,58 +1,339 @@
 {
- "_quelle": "Belegt: Unterseiten unter https://wahl-optik.de/optik/fassungen/ und Logowand auf der Seite Fassungen (Bilder vom November 2026), abgerufen am 29.11.2026. Texte neu formuliert. Ob die Auswahl aktuell und vollständig ist, bestätigt Wahl Optik.",
- "marken": [
+ "_quelle": "Jede Marke mit Fundstelle auf wahl-optik.de, abgerufen am 29.11.2026. Ausführlich in docs/marken-quellen.md. Texte neu formuliert, nichts ergänzt. Logos nur als Schriftzug, Herstellerbilder nicht übernommen (Rechte).",
+ "fassungen_vorgestellt": [
   {
    "name": "Emporio Armani",
-   "stil": "Leichte Metall- und Nylonfaser-Elemente, markante Formen, matte Farben."
+   "slug": "emporio-armani",
+   "quelle": "https://wahl-optik.de/optik/fassungen/emporio-armani/",
+   "uebersicht": true,
+   "logo_datei": "emporioarmani.png",
+   "logo_alt": "Emporio Armani",
+   "kurz": "Ikonisches Design in neuem Look: leichte Metall- und Nylonfaser-Elemente, markante Formen, matte Farben.",
+   "absaetze": [
+    "Emporio Armani verbindet ikonisches Design mit einem völlig neuen Look.",
+    "Leichte Metall- und Nylonfaser-Elemente treffen auf moderne Texturen. Fein abgestimmte Fassungen aus Kunststoff kombinieren die Kollektion mit Metallbügeln.",
+    "Typisch sind markante Formen und moderne, matte Farben."
+   ],
+   "bilder": [
+    "emporio_armani.png (Markenbild)",
+    "eingebettetes Video eines Drittanbieters (nur nach Einwilligung sichtbar)"
+   ]
   },
   {
    "name": "Ray-Ban",
-   "stil": "Seit 1937 eine Marke mit Geschichte, mit zeitlosen Klassikern."
-  },
-  {
-   "name": "Jaguar",
-   "stil": "Details aus Carbon und Holzmaserung, angelehnt an die Formensprache der Sportwagen."
-  },
-  {
-   "name": "Jooly",
-   "stil": "Modische Formen und Farben für Frauen, das ganze Jahr neue Kreationen."
-  },
-  {
-   "name": "Converse",
-   "stil": "Farbstark und leicht, im Streetwear-Stil, aus Metall, Acetat und Gummi."
+   "slug": "rayban",
+   "quelle": "https://wahl-optik.de/optik/fassungen/rayban/",
+   "uebersicht": true,
+   "logo_datei": "ray-ban.png",
+   "logo_alt": "Ray Ban",
+   "kurz": "Seit 1937 authentisch: zeitlose Kultmodelle voller Geschichte.",
+   "absaetze": [
+    "Ray-Ban versteht sich als Marke der Jugend und als Inspiration für alle, die die Kultur von morgen gestalten.",
+    "Seit 1937 ist Ray-Ban authentisch geblieben. Geliebt von Rebellen, Rock-’n’-Roll-Helden und Hollywood-Stars, verbindet die Marke gegensätzliche Kulturen mit zeitloser Mode.",
+    "Getragen wird sie von Piloten, Generälen, Naturburschen, Motorradfahrern und Rockern."
+   ],
+   "bilder": [
+    "rayban.jpg (Markenbild)",
+    "eingebettetes Video eines Drittanbieters (nur nach Einwilligung sichtbar)"
+   ]
   },
   {
    "name": "Sea2See",
-   "stil": "Fassungen aus recyceltem Kunststoff, der aus dem Meer gefischt wurde."
+   "slug": "sea2see",
+   "quelle": "https://wahl-optik.de/optik/fassungen/sea2see/",
+   "uebersicht": true,
+   "logo_datei": "sea2see.jpg",
+   "logo_alt": "sea2see",
+   "kurz": "Brillen aus Plastikmüll, der aus dem Meer gefischt und recycelt wird.",
+   "absaetze": [
+    "Ein Konzept zum Schutz der Ozeane: Plastikmüll wird aus dem Meer gefischt, sortiert, recycelt und zu modischen, leichten und robusten Brillen verarbeitet.",
+    "Nach Angaben der Marke steht jede Brille für zehn Quadratmeter sauberen Ozean.",
+    "Nicht nur eine Brille, sondern ein Statement. Die Fassungen gibt es bei uns im Geschäft."
+   ],
+   "bilder": [
+    "sea2see-2.jpg",
+    "sea2see-1.jpg",
+    "sea2see-2-2.jpg",
+    "sea2see-3.jpg",
+    "sea2see-4.jpg",
+    "sea2see-5.jpg"
+   ]
+  },
+  {
+   "name": "Jooly",
+   "slug": "jooly",
+   "quelle": "https://wahl-optik.de/optik/fassungen/jooly/",
+   "uebersicht": true,
+   "logo_datei": "jooly.png",
+   "logo_alt": "Jooly",
+   "kurz": "Designer-Kreationen nach aktuellen Modetrends, das ganze Jahr hindurch.",
+   "absaetze": [
+    "Inspiriert von den aktuellen Modetrends bietet Jooly das ganze Jahr Designer-Kreationen, mit Liebe und Leidenschaft gefertigt.",
+    "Ein Hauch Eigensinn, angesagte Formen, weibliche Farben und exklusives Design."
+   ],
+   "bilder": [
+    "jooly-2.png (Logo)",
+    "acht Kollektionsbilder (Dateien jooly-1.jpg bis jooly-3.jpg und jooly_0000 bis jooly_0004 visuel univers 2023)"
+   ]
+  },
+  {
+   "name": "Jaguar",
+   "slug": "jaguar",
+   "quelle": "https://wahl-optik.de/optik/fassungen/jaguar/",
+   "uebersicht": false,
+   "logo_datei": "jaguar.png",
+   "logo_alt": "Jaguar",
+   "kurz": "Eleganz, Dynamik und Komfort mit Designdetails aus dem Sportwagenbau.",
+   "absaetze": [
+    "Eleganz, Dynamik und hoher Tragekomfort prägen die Jaguar Eyewear Kollektion, ebenso der Designtransfer vom Sportwagen zur Brille.",
+    "Details aus Carbon, Holzmaserungen und Materialien aus dem Fahrzeuginnenraum, raffinierte Farbeffekte und Scheibenformen nach der Formensprache der Fahrzeuge machen die Fassungen unverwechselbar."
+   ],
+   "bilder": [
+    "jaguar-1-scaled.jpg bis jaguar-5-scaled.jpg (fünf Kollektionsbilder)"
+   ]
+  },
+  {
+   "name": "Converse",
+   "slug": "converse",
+   "quelle": "https://wahl-optik.de/optik/fassungen/converse/",
+   "uebersicht": false,
+   "logo_datei": "converse.png",
+   "logo_alt": "Converse",
+   "kurz": "Im Sport geboren, auf der Straße aufgewachsen: farbstarke Fassungen im Streetwear-Stil.",
+   "absaetze": [
+    "Converse gehört zu den Kultmarken: im Sport geboren, auf der Straße aufgewachsen und gemacht, um sich von der Masse abzuheben. Wie die berühmte All-Star-Kollektion feiert die Marke Selbstdarstellung und Originalität.",
+    "Die Brillen sind vielseitig, leicht und voller Farbeffekte. Die Kollektion knüpft an den urbanen Streetwear-Stil an: auffällige Farbkontraste, Streifen und Camouflage in innovativen Formen, für alle Altersgruppen.",
+    "Verarbeitet werden Metall, Acetat und vor allem Gummi, das in der Twist-&-Turn-Kollektion eine Hauptrolle spielt."
+   ],
+   "bilder": [
+    "converse_vco259, converse_sco246 (zwei Motive), converse_sco248 (vier Kollektionsbilder)"
+   ]
   }
  ],
- "weitere": [
-  "Black Foerst",
-  "C-Zone",
-  "Cazal",
-  "Cinque",
-  "CoverMe",
-  "Cubista",
-  "Exalto",
-  "eye Max",
-  "Fysh",
-  "Gloryfy",
-  "Horsefeathers",
-  "Kliik",
-  "Lafont Paris",
-  "Minadi",
-  "Persol",
-  "Prada",
-  "Prague Eyewear",
-  "Roxy",
-  "Roy Robson",
-  "Sea Life",
-  "Sun Optic",
-  "Superflex",
-  "Swiss Eye",
-  "Titanflex",
-  "Vistan",
-  "William Morris London",
-  "Zenzero"
+ "fassungen_logowand": [
+  {
+   "name": "Black Forest",
+   "datei": "black-forest.png",
+   "alt": "Black Foerst",
+   "hinweis": "Alt-Text schreibt Black Foerst, das Logo im Bild zeigt BLACK FOREST"
+  },
+  {
+   "name": "Gloryfy",
+   "datei": "gloryfy.png",
+   "alt": "gloryfy",
+   "hinweis": ""
+  },
+  {
+   "name": "eye:max",
+   "datei": "eye_max.png",
+   "alt": "eye Max",
+   "hinweis": "Logo im Bild: eye:max"
+  },
+  {
+   "name": "Sea Life",
+   "datei": "sea-life.png",
+   "alt": "Sea Life",
+   "hinweis": ""
+  },
+  {
+   "name": "Zenzero",
+   "datei": "zenzero.png",
+   "alt": "Zenzero",
+   "hinweis": ""
+  },
+  {
+   "name": "Exalto",
+   "datei": "exalto.jpg",
+   "alt": "Exalto",
+   "hinweis": ""
+  },
+  {
+   "name": "Titanflex",
+   "datei": "titanflex.png",
+   "alt": "Titanflex",
+   "hinweis": ""
+  },
+  {
+   "name": "Lafont",
+   "datei": "lafont.png",
+   "alt": "Lafont Paris",
+   "hinweis": "Logo im Bild: lafont"
+  },
+  {
+   "name": "Persol",
+   "datei": "persol.png",
+   "alt": "Persol",
+   "hinweis": ""
+  },
+  {
+   "name": "Prada",
+   "datei": "prada.png",
+   "alt": "Prada",
+   "hinweis": ""
+  },
+  {
+   "name": "Swiss Eye",
+   "datei": "swiss-eye.png",
+   "alt": "Swiss Eye",
+   "hinweis": ""
+  },
+  {
+   "name": "Sunoptic",
+   "datei": "sunoptik.png",
+   "alt": "Sun Optic",
+   "hinweis": "Logo im Bild: SUNOPTIC"
+  },
+  {
+   "name": "Minadi",
+   "datei": "minadi-clean.png",
+   "alt": "Minadi",
+   "hinweis": ""
+  },
+  {
+   "name": "Cinque",
+   "datei": "logo_black-black_rgb-300x300-1.png",
+   "alt": "Cinque",
+   "hinweis": "Dateiname ohne Markennamen, Logo im Bild: CINQUE"
+  },
+  {
+   "name": "William Morris London",
+   "datei": "wm_london_secondary_logo_black-300x300-1.png",
+   "alt": "William Morris London",
+   "hinweis": ""
+  },
+  {
+   "name": "Vistan",
+   "datei": "vistan_roter_punk-300x300-1.png",
+   "alt": "Vistan",
+   "hinweis": ""
+  },
+  {
+   "name": "Superflex",
+   "datei": "superflex-300x300-1.png",
+   "alt": "Superflex",
+   "hinweis": ""
+  },
+  {
+   "name": "Roy Robson",
+   "datei": "logo_black_rgb-300x300-1.png",
+   "alt": "Roy Robson",
+   "hinweis": "Dateiname ohne Markennamen, Logo im Bild: ROY ROBSON"
+  },
+  {
+   "name": "Roxy",
+   "datei": "logo_roxy-300x300-1.png",
+   "alt": "Roxy",
+   "hinweis": ""
+  },
+  {
+   "name": "Kliik",
+   "datei": "logo_kliik_querformat-300x300-1.png",
+   "alt": "Kliik",
+   "hinweis": "Logo im Bild: KLiiK denmark"
+  },
+  {
+   "name": "Fysh",
+   "datei": "logo_fysh-300x300-1.png",
+   "alt": "Fysh",
+   "hinweis": ""
+  },
+  {
+   "name": "C-Zone",
+   "datei": "logo_c-zone-300x300-1.png",
+   "alt": "C-Zone",
+   "hinweis": "Logo im Bild: CZONE"
+  },
+  {
+   "name": "CoverMe",
+   "datei": "coverme_logo-300x300-1.png",
+   "alt": "CoverMe",
+   "hinweis": ""
+  },
+  {
+   "name": "Cazal",
+   "datei": "cazal-logo_eyewear-foto-300x300-1.png",
+   "alt": "Cazal",
+   "hinweis": ""
+  },
+  {
+   "name": "Cubista",
+   "datei": "cubista-300x300-1.png",
+   "alt": "Cubista",
+   "hinweis": ""
+  },
+  {
+   "name": "Horsefeathers",
+   "datei": "horsefeathers-300x300-1.png",
+   "alt": "Horsefeathers",
+   "hinweis": ""
+  },
+  {
+   "name": "Prague Eyewear",
+   "datei": "prague-eyewear-300x300-1.png",
+   "alt": "Prague Eyewear",
+   "hinweis": ""
+  }
+ ],
+ "fassungen_logowand_doppelt": [
+  {
+   "name": "Jooly",
+   "datei": "logo_jooly-300x300-1.png",
+   "alt": "Jooly"
+  },
+  {
+   "name": "Emporio Armani",
+   "datei": "emporio-armani.png",
+   "alt": "Emporio Armani"
+  },
+  {
+   "name": "Ray-Ban",
+   "datei": "ray-ban-thumb.png",
+   "alt": "Ray Ban"
+  }
+ ],
+ "glaeser": [
+  {
+   "name": "Shamir",
+   "datei": "shamir.png",
+   "alt": "Shamir",
+   "quelle": "https://wahl-optik.de/optik/glaeser/ (Seitenspalte Marken, nur Logo, kein Link)"
+  },
+  {
+   "name": "Visall",
+   "datei": "visall.png",
+   "alt": "visall",
+   "quelle": "https://wahl-optik.de/optik/glaeser/ (Seitenspalte Marken, nur Logo, kein Link; Logo trägt den Zusatz Brillenglas)"
+  }
+ ],
+ "kontaktlinsen": [
+  {
+   "name": "Alcon",
+   "datei": "alcon.png",
+   "alt": "Alcon"
+  },
+  {
+   "name": "Bausch + Lomb",
+   "datei": "bausch_lomb.png",
+   "alt": "Bausch + Lomb"
+  },
+  {
+   "name": "CooperVision",
+   "datei": "coopervision.png",
+   "alt": "CooperVision"
+  },
+  {
+   "name": "MPG&E",
+   "datei": "mpg-e.png",
+   "alt": "MPGE",
+   "hinweis": "Logo im Bild: MPG&E Kontaktlinsen. Professionell."
+  }
+ ],
+ "kinder": [
+  {
+   "name": "Titanflex Kids",
+   "datei": "titanflex-kids.png",
+   "alt": "Titanflex Kids Logo",
+   "hinweis": "dazu acht Modellfotos titanflex-kids-0.jpg bis titanflex-kids-10.jpg mit Modellnummern im Alt-Text"
+  }
  ]
 }

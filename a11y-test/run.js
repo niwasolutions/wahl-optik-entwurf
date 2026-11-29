@@ -2,7 +2,7 @@ const puppeteer = require('puppeteer-core');
 const fs = require('fs');
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const BASE = process.env.BASE || 'http://127.0.0.1:8770/wahl-optik-entwurf/';
-const pages = process.env.PAGES !== undefined ? process.env.PAGES.split(',') : ['', 'brillen/', 'glaeser/', 'kontaktlinsen/', 'sehtest/', 'kinderbrillen/', 'low-vision/', 'service/', 'ueber-uns/', 'kontakt/', 'impressum/', 'datenschutz/', 'barrierefreiheit/', 'sitemap/'];
+const pages = process.env.PAGES !== undefined ? process.env.PAGES.split(',') : JSON.parse(fs.readFileSync(__dirname + '/seiten.json', 'utf8'));
 (async () => {
   const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--headless=new'] });
   let total = 0; const report = [];

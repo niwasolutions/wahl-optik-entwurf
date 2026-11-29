@@ -34,9 +34,34 @@
 (function () {
   if (!('IntersectionObserver' in window)) return;
   if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-  var els = document.querySelectorAll('.kopf-zentral, .marke-kachel, .bento-kachel, .besuch-kachel, .kachel, .warum li, .bild:not(.bild-hero), .kapitel-kopf');
+  var els = document.querySelectorAll('.kopf-zentral, .bento-kachel, .besuch-kachel, .kachel, .marke-karte, .anker-karte, .schritte li, .anruf-karte, .zeitleiste li, .bild:not(.bild-hero), .kapitel-kopf');
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('sichtbar'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   Array.prototype.forEach.call(els, function (el) { el.classList.add('reveal'); io.observe(el); });
+})();
+
+// Optik-Menü (Desktop): Aufklappen per Knopf, schließen mit Escape oder Klick daneben. Speichert nichts.
+(function () {
+  var li = document.querySelector('.hat-sub');
+  if (!li) return;
+  var btn = li.querySelector('.sub-toggle');
+  function setze(offen) { btn.setAttribute('aria-expanded', String(offen)); li.classList.toggle('offen', offen); }
+  btn.addEventListener('click', function () { setze(btn.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && li.classList.contains('offen')) { setze(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (!li.contains(e.target)) setze(false); });
+  li.addEventListener('focusout', function (e) { if (e.relatedTarget && !li.contains(e.relatedTarget)) setze(false); });
+})();
+
+// Schwebender Anrufknopf: nur sichtbar, wenn gerade keine Telefonnummer (Kopf, Bühne, Anrufaufrufe) im Blick ist.
+(function () {
+  var knopf = document.querySelector('.schwebe-tel');
+  if (!knopf || !('IntersectionObserver' in window)) return;
+  var anker = document.querySelectorAll('.tel-anker');
+  var sichtbar = new Set();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && e.target.offsetParent !== null) sichtbar.add(e.target); else sichtbar.delete(e.target); });
+    knopf.classList.toggle('zeigen', sichtbar.size === 0);
+  }, { threshold: 0.6 });
+  Array.prototype.forEach.call(anker, function (a) { io.observe(a); });
 })();

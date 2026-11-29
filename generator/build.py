@@ -23,6 +23,8 @@ def main():
     nf = K.rahmen("404/", "Seite nicht gefunden", "Diese Seite gibt es nicht.",
                   S.seitenkopf("Seite nicht gefunden", f"Diese Seite gibt es leider nicht. Zur <a href=\"../\">Startseite</a> oder rufen Sie uns an: {K.TEL}.", "", None, "../"))
     (OUT / "404.html").write_text(nf.replace('href="../', 'href="' + K.BASE).replace('src="../', 'src="' + K.BASE), encoding="utf-8")
+    import json
+    (ROOT.parent / "a11y-test" / "seiten.json").write_text(json.dumps(list(SEITEN.P.keys()), ensure_ascii=False), encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     # Prüfungen: Gedankenstriche, Platzhalter-Liste

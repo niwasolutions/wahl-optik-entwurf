@@ -66,15 +66,16 @@ def zeiten_kurz():
     return "<br>".join(f'{esc(z["tage"])}: {esc(z["zeiten"])}' for z in Z.get("zeilen", []))
 
 
-# ---------------------------------------------------------------- Navigation (keine Synonyme)
-NAV = [("brillen/", "Brillen"), ("glaeser/", "Gläser"), ("kontaktlinsen/", "Kontaktlinsen"),
-       ("sehtest/", "Sehtest"), ("service/", "Service"), ("ueber-uns/", "Über uns"),
-       ("kontakt/", "Kontakt")]
-FUSS_A = [("brillen/", "Brillen und Marken"), ("glaeser/", "Gläser"), ("kontaktlinsen/", "Kontaktlinsen"),
-          ("sehtest/", "Sehtest und Augenglasbestimmung"), ("kinderbrillen/", "Kinderbrillen"), ("low-vision/", "Low Vision"),
-          ("service/", "Werkstatt und Service")]
-FUSS_B = [("kontakt/", "Kontakt und Anfahrt"), ("ueber-uns/", "Über uns"), ("impressum/", "Impressum"), ("datenschutz/", "Datenschutz"),
-          ("barrierefreiheit/", "Barrierefreiheit"), ("sitemap/", "Sitemap")]
+# ---------------------------------------------------------------- Navigation (wie wahl-optik.de: Über uns, Leistungen, Optik mit Unterseiten, Kontakt)
+OPTIK = [("optik/fassungen/", "Fassungen", "Markenbrillen und Kollektionen"), ("optik/glaeser/", "Gläser", "Glasarten und Glasmarken"),
+         ("optik/kontaktlinsen/", "Kontaktlinsen", "Anpassung, Linsenarten, Probetragen"), ("optik/low-vision/", "Low Vision", "Beratung bei Sehbehinderung"),
+         ("optik/sehtests/", "Sehtests", "Sehtest, 3-D-Messung, Führerschein"), ("optik/kinderbrillen/", "Kinderbrillen", "Sehen will gelernt sein")]
+NAV = [("ueber-uns/", "Über uns"), ("leistungen/", "Leistungen"), ("optik/", "Optik"), ("kontakt/", "Kontakt")]
+FUSS_A = [("optik/", "Optik im Überblick")] + [(p, n) for p, n, _ in OPTIK]
+FUSS_B = [("ueber-uns/", "Über uns"), ("leistungen/", "Leistungen"), ("kontakt/", "Kontakt und Anfahrt"),
+          ("impressum/", "Impressum"), ("datenschutz/", "Datenschutz"), ("barrierefreiheit/", "Barrierefreiheit"), ("sitemap/", "Sitemap")]
+
+TEL_ICON = '<svg class="tel-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>'
 
 
 def oeffnung_schema():
@@ -125,7 +126,19 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
 
     def L(p):
         return pre + p
-    nav = "".join(f'<li><a href="{L(p)}"{" aria-current=\"page\"" if path.startswith(p) else ""}>{n}</a></li>' for p, n in NAV)
+    def cur(p):
+        return ' aria-current="page"' if path == p else (' aria-current="true"' if p and path.startswith(p) else "")
+    sub = (f'<li class="sub-alle"><a href="{L("optik/")}"{cur("optik/") if path == "optik/" else ""}>Optik im Überblick</a></li>'
+           + "".join(f'<li><a href="{L(p)}"{cur(p)}><span class="sub-name">{n}</span><span class="sub-text">{t}</span></a></li>' for p, n, t in OPTIK))
+    nav = ""
+    for p, n in NAV:
+        if p == "optik/":
+            akt = " ist-aktiv" if path.startswith("optik/") else ""
+            nav += (f'<li class="hat-sub{akt}"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="optik-menue">{n}</button>'
+                    f'<span class="sub-label">{n}</span><ul class="sub-panel" id="optik-menue">{sub}</ul></li>')
+        else:
+            nav += f'<li><a href="{L(p)}"{cur(p)}>{n}</a></li>'
+
     fa = "".join(f'<li><a href="{L(p)}">{n}</a></li>' for p, n in FUSS_A)
     fb = "".join(f'<li><a href="{L(p)}">{n}</a></li>' for p, n in FUSS_B)
     if len(title) > 52:
@@ -164,7 +177,7 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
   <div class="nav-innen">
     <a class="marke" href="{L("")}"><img src="{pre}assets/logo-siegel.png" width="87" height="132" alt="Wahl Optik, zur Startseite"></a>
     <nav class="hauptnav collapsed" id="hauptmenue" aria-label="Hauptmenü"><ul>{nav}</ul></nav>
-    <a class="pill pill-rot pill-klein nav-tel" href="tel:{D["telefon_link"]}"><span class="sr-only">Anrufen: </span><span class="nav-tel-wort" aria-hidden="true">Anrufen</span><span class="nav-tel-nr">{D["telefon_anzeige"]}</span></a>
+    <a class="pill pill-rot pill-klein nav-tel tel-anker" href="tel:{D["telefon_link"]}">{TEL_ICON}<span>Anrufen<span class="nav-tel-nr">: {D["telefon_anzeige"]}</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden><span class="burger" aria-hidden="true"></span><span class="sr-only">Menü</span></button>
   </div>
 </header>
@@ -177,19 +190,19 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
     <div class="fuss-raster">
       <section class="fuss-betrieb" aria-labelledby="fuss-h">
         <h2 id="fuss-h">Wahl Optik</h2>
+        <p>Mit hoher Beratungskompetenz und einer großen Auswahl an Brillenfassungen und Kontaktlinsen finden wir für jede Sehanforderung die passende Lösung, alles aus einer Hand.</p>
         <address>{ADR}</address>
         <p>Telefon {TEL}<br>E-Mail {MAIL}</p>
         <p>{zeiten_kurz()}</p>
       </section>
-      <nav aria-labelledby="fuss-a"><h2 id="fuss-a">Brillen und Leistungen</h2><ul>{fa}</ul></nav>
-      <nav aria-labelledby="fuss-b"><h2 id="fuss-b">Service und Rechtliches</h2><ul>{fb}</ul></nav>
+      <nav aria-labelledby="fuss-a"><h2 id="fuss-a">Optik</h2><ul>{fa}</ul></nav>
+      <nav aria-labelledby="fuss-b"><h2 id="fuss-b">Wahl Optik</h2><ul>{fb}</ul></nav>
     </div>
+    <div class="fuss-siegel"><p class="fuss-siegel-text">Einfach Gut Sehen: das Erkennungsmerkmal für anspruchsvolle Kundinnen und Kunden.</p><p class="klein">{ph("Teilnahme an Einfach Gut Sehen noch aktuell? Siegel-Logo und Nutzungsbedingungen liefern (heute auf wahl-optik.de: einfach-gut-sehen.png)")}</p></div>
     <p class="fuss-entwurf">Beispielentwurf von NiWa Solutions, Stand {STAND}. Nicht die offizielle Website von Wahl Optik. Keine Cookies, kein Tracking, keine externen Schriften.</p>
   </div>
 </footer>
-<nav class="aktionsleiste" aria-label="Schnellkontakt">
-  <a class="al-tel" href="tel:{D["telefon_link"]}">Jetzt anrufen</a><a class="al-weg" href="{L("kontakt/")}#anfahrt">Anfahrt</a>
-</nav>
+<a class="schwebe-tel" href="tel:{D["telefon_link"]}">{TEL_ICON}<span>Anrufen<span class="schwebe-nr">: {D["telefon_anzeige"]}</span></span></a>
 </body>
 </html>
 """
