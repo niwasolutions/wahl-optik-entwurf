@@ -35,9 +35,9 @@ def seitenkopf(h1, lead="", eyebrow="", crumbs=None, pre="../"):
 def aktionen(pre, klein=False, hell=False, zentriert=False):
     z = " zentriert" if zentriert else ""
     linie = "pill-linie-hell" if hell else "pill-linie"
-    return (f'<div class="aktionen{z}"><a class="pill pill-rot" href="{pre}termin/">Termin vereinbaren</a>'
-            f'<a class="pill {linie}" href="tel:{D["telefon_link"]}">Anrufen: {D["telefon_anzeige"]}</a></div>'
-            f'<p class="aktionen-links{z}"><a class="link-pfeil" href="{pre}kontakt/#anfahrt">Anfahrt</a>'
+    return (f'<div class="aktionen{z}"><a class="pill pill-rot" href="tel:{D["telefon_link"]}">Jetzt anrufen: {D["telefon_anzeige"]}</a>'
+            f'<a class="pill {linie}" href="{pre}kontakt/#anfahrt">Anfahrt</a></div>'
+            f'<p class="aktionen-links{z}"><span class="klein">Termine vereinbaren wir gern telefonisch.</span>'
             f'<a class="link-pfeil" href="{pre}sehtest/">Sehtest und Beratung</a></p>')
 
 
@@ -123,31 +123,6 @@ def leistungen_raster(pre, titel="Alles für gutes Sehen. Unter einem Dach."):
 </section>'''
 
 
-def angebote_raster(pre, startseite=True):
-    d = lade("angebote.json", {}) or {}
-    karten = ""
-    for a in [x for x in d.get("angebote", []) if x.get("aktiv", True)]:
-        werbe_check("Angebot", " ".join(str(a.get(k, "")) for k in ("titel", "text", "bedingungen")))
-        if any(a.get(k) for k in ("titel", "text", "gueltig_bis", "bedingungen")):
-            t, tx = esc(a.get("titel")), f'<p>{esc(a.get("text"))}</p>'
-            meta = (f'Gültig bis {esc(a["gueltig_bis"])}' if a.get("gueltig_bis") else ph("Laufzeit")) + " · " + (esc(a["bedingungen"]) if a.get("bedingungen") else ph("Bedingungen"))
-        else:
-            t = esc(a.get("beispiel", "Aktion"))
-            tx = "<p>" + ph("Echte Aktion statt Beispiel: Anlass (zum Beispiel Schulstart, Sommer, neue Kollektion), Titel, Preis oder Vorteil, Laufzeit und Bedingungen") + "</p>"
-            meta = "Laufzeit und Bedingungen folgen"
-        karten += f'<li class="angebot"><p class="angebot-label">Aktion</p><h3>{t}</h3>{tx}<p class="angebot-meta">{meta}</p></li>'
-    ein = esc(d["einleitung"]) if d.get("einleitung") else "Wechselnde Aktionen rund um Brille, Sonnenbrille und Kontaktlinse. Fragen Sie auch im Geschäft nach."
-    mehr = f'<p class="zentriert-p"><a class="link-pfeil" href="{pre}angebote/">Alle Angebote</a></p>' if startseite else ""
-    titel = "Aktuelle Angebote." if startseite else "Aktionen im Moment."
-    return f'''<section class="kapitel grau" aria-labelledby="angebote-h">
-<div class="wrap">
-  {kopf_zentral("angebote-h", "Angebote", titel, ein)}
-  <ul class="angebote">{karten}</ul>
-  {mehr}
-</div>
-</section>'''
-
-
 def abgrenzung():
     punkte = [
         ("Inhabergeführt", f"Inhaber ist {esc(D['inhaber_beruf'])} Alfred Wahl. Ein Familienbetrieb, kein Filialnetz."),
@@ -190,7 +165,7 @@ def lokal_block(pre, h_id="besuch-h", titel="Besuchen Sie uns am Marktplatz."):
   <ul class="besuch">
     <li class="besuch-kachel"><h3>Öffnungszeiten</h3>{zeiten_tabelle()}</li>
     <li class="besuch-kachel" id="anfahrt-kurz"><h3>Anfahrt</h3><address>{ADR}</address><p><a class="link-pfeil" href="{OSM}" rel="noopener">Route mit OpenStreetMap<span class="sr-only"> (externe Website)</span></a><br><a class="link-pfeil" href="{GMAPS}" rel="noopener">Route mit Google Maps<span class="sr-only"> (externe Website)</span></a></p></li>
-    <li class="besuch-kachel"><h3>Kontakt</h3><p class="gross">{TEL}</p><p>{MAIL}</p><p><a class="pill pill-rot pill-klein" href="{pre}termin/">Termin vereinbaren</a></p></li>
+    <li class="besuch-kachel"><h3>Kontakt</h3><p class="gross">{TEL}</p><p>{MAIL}</p><p class="klein">Termine vereinbaren wir gern telefonisch.</p></li>
   </ul>
   <p class="klein zentriert-p">{ph("Einzugsgebiet bestätigen; Parken in der Nähe und Barrierefreiheit des Eingangs (Stufen, Türbreite)")}</p>
   <p class="klein zentriert-p">{ph("Google-Bewertung als Text ohne Widget: Schnitt, Anzahl, Stand-Datum und Link, nach Prüfung im Profil selbst")}</p>
@@ -198,7 +173,7 @@ def lokal_block(pre, h_id="besuch-h", titel="Besuchen Sie uns am Marktplatz."):
 </section>'''
 
 
-def cta_band(pre, titel="Ihre neue Brille beginnt mit einem Gespräch.", text="Kommen Sie vorbei, rufen Sie an oder vereinbaren Sie einen Termin."):
+def cta_band(pre, titel="Ihre neue Brille beginnt mit einem Gespräch.", text="Kommen Sie vorbei oder rufen Sie an. Ihren Termin vereinbaren wir gern telefonisch."):
     return f'''<section class="kapitel grau abschluss" aria-labelledby="cta-h">
 <div class="wrap">
   {kopf_zentral("cta-h", "", titel, text)}

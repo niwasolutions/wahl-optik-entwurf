@@ -208,13 +208,6 @@ address{font-style:normal;margin-bottom:.8em}
 @media (min-width:40rem){.team-bilder{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .klein-hell{font-size:1rem}
 
-/* Angebote */
-.angebote{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:1rem}
-@media (min-width:48rem){.angebote{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.angebot{background:var(--weiss);border-radius:var(--radius);box-shadow:var(--schatten);padding:2rem 1.75rem 1.6rem;display:flex;flex-direction:column}
-.angebot-label{font-size:1rem;font-weight:700;color:var(--rot);margin-bottom:.4rem}
-.angebot-meta{color:var(--text-2);font-size:1rem;margin:auto 0 0;padding-top:1rem;border-top:1px solid var(--grau-2)}
-
 /* Besuch */
 .besuch{list-style:none;margin:0 0 2rem;padding:0;display:grid;gap:1rem}
 @media (min-width:56rem){.besuch{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -244,26 +237,6 @@ div.ph{display:block;padding:.8rem 1rem;border-radius:var(--radius-klein)}
 .entwurf-box p:last-child{margin-bottom:0}
 .siegel-feld{margin-top:1.5rem}
 
-/* Formular */
-.formular{max-width:36rem;background:var(--weiss);border-radius:var(--radius);box-shadow:var(--schatten);padding:clamp(1.5rem,4vw,2.5rem)}
-.feld{margin:0 0 1.5rem;border:0;padding:0;min-width:0}
-.feld label,.feld legend{display:block;font-weight:700;margin-bottom:.4rem}
-fieldset.feld>label:not(.choice){margin-top:.75rem}
-input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;padding:.75rem 1rem;border:1px solid #86868b;border-radius:.75rem;background:#fff;color:var(--text);min-height:3rem}
-input:focus-visible{outline:2px solid var(--text);outline-offset:1px}
-.choice{display:flex!important;gap:.65rem;align-items:flex-start;font-weight:400!important;padding:.45rem 0;cursor:pointer;min-height:2.75rem}
-.choice input{width:1.35rem;height:1.35rem;margin:.15rem 0 0;flex:none;accent-color:var(--rot)}
-[aria-invalid=true]{border-color:var(--rot)!important;box-shadow:0 0 0 1px var(--rot)}
-.feld-fehler{color:var(--rot);font-weight:700;margin:.4rem 0 0}
-.fehler-box{border:2px solid var(--rot);background:#fff5f5;border-radius:var(--radius-klein);padding:1rem 1.25rem;margin-bottom:1.5rem}
-.fehler-box p{font-weight:700;margin-bottom:.4rem}
-.fehler-box ul{margin:0;padding-left:1.2rem}
-.status{font-weight:700;margin-top:1rem}
-.status:empty{display:none}
-.status:not(:empty){background:var(--ph);color:var(--ph-text);border:1.5px dashed var(--ph-text);border-radius:var(--radius-klein);padding:1rem}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.formular .pill{width:100%}
-
 /* Sitemap */
 .sitemap{columns:2 16rem;padding-left:1.2rem}
 .sitemap li{padding:.3rem 0}
@@ -286,7 +259,7 @@ input:focus-visible{outline:2px solid var(--text);outline-offset:1px}
   body{padding-bottom:5rem}
   .aktionsleiste{display:flex;align-items:center;gap:.25rem;position:fixed;left:.75rem;right:.75rem;bottom:max(.75rem,env(safe-area-inset-bottom));z-index:90;padding:.3rem;border-radius:999px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.12)}
   .aktionsleiste a{flex:1;display:flex;align-items:center;justify-content:center;min-height:2.75rem;border-radius:999px;color:var(--text);font-size:1.0625rem;text-decoration:none}
-  .aktionsleiste .al-termin{background:var(--rot);color:#fff;font-weight:700}
+  .aktionsleiste .al-tel{flex:1.4;background:var(--rot);color:#fff;font-weight:700}
 }
 
 /* Dezente Einblendung beim Scrollen, nur ohne Wunsch nach reduzierter Bewegung */
@@ -313,5 +286,24 @@ input:focus-visible{outline:2px solid var(--text);outline-offset:1px}
 }
 @media (min-width:68rem){.kontakt-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .zwei h2{font-size:clamp(2rem,1.4rem + 2.2vw,3rem)}
-.choice a,label a,.feld a{text-decoration:underline!important;text-underline-offset:.2em}
 @media (max-width:63.99rem){.hauptnav{background:#fff;min-height:calc(100vh - var(--nav-h))}}
+
+/* Runde 4: Logo größer und Telefon als Hauptaufruf.
+   Logo nur als PNG 87 x 132 vorhanden: höchstens 88 px hoch (Desktop) bzw. 66 px (mobil),
+   damit es auf hochauflösenden Bildschirmen nicht weich wird (66 px = natürliche Größe bei 2x). */
+:root{--nav-h:3.5rem}
+.marke{position:relative;align-self:flex-start;margin-top:0}
+.marke img{width:2.75rem;height:4.125rem;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+@media (min-width:64rem){
+  :root{--nav-h:4.25rem}
+  .marke img{width:3.625rem;height:5.5rem}
+  .hauptnav ul{gap:1.75rem}
+}
+.nav-tel{gap:.3rem;white-space:nowrap}
+.nav-tel-wort{display:none}
+@media (min-width:64rem){.nav-tel-wort{display:inline}.nav-tel-wort::after{content:":"}}
+@media (max-width:47.99rem){.nav-tel{display:none}}
+.kontakt-raster{grid-template-columns:1fr}
+@media (min-width:40rem){.kontakt-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:64rem){.kontakt-raster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.aktionen-links .klein{align-self:center}

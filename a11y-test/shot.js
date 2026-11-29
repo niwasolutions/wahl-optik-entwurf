@@ -2,7 +2,7 @@
 const puppeteer = require('puppeteer-core');
 const BASE = process.env.BASE || 'http://127.0.0.1:8770/wahl-optik-entwurf/';
 const OUT = process.env.OUT || '.';
-const pages = (process.env.PAGES ?? ',termin/').split(',');
+const pages = (process.env.PAGES ?? ',kontakt/').split(',');
 (async () => {
   const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--headless=new'] });
   for (const w of [375, 1280]) for (const p of pages) {

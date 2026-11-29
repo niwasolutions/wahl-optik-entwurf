@@ -1,5 +1,5 @@
 # Redaktionsbereich (Pages CMS, https://app.pagescms.org) für den Entwurf Wahl Optik.
-# Nur Alltagsinhalte sind pflegbar: Angebote, Öffnungszeiten, Marken, Hinweisbanner.
+# Nur Alltagsinhalte sind pflegbar: Öffnungszeiten, Marken, Hinweisbanner.
 # Design, Barrierefreiheit, Impressum und Datenschutz bleiben im Code. Im Entwurf noch nicht eingerichtet.
 settings:
   commit:
@@ -7,25 +7,6 @@ settings:
       create: "Inhalt angelegt: {path} (Pages CMS)"
       update: "Inhalt geändert: {path} (Pages CMS)"
 content:
-  - name: angebote
-    label: Angebote und Aktionen
-    type: file
-    path: inhalte/angebote.json
-    format: json
-    fields:
-      - name: einleitung
-        label: Einleitungssatz (optional)
-        type: string
-      - name: angebote
-        label: Aktionen
-        type: object
-        list: true
-        fields:
-          - { name: aktiv, label: Anzeigen, type: boolean, default: true }
-          - { name: titel, label: Titel, type: string }
-          - { name: text, label: Kurzbeschreibung mit Preis oder Vorteil, type: text }
-          - { name: gueltig_bis, label: Gültig bis, type: string, description: "zum Beispiel 31.12.2026" }
-          - { name: bedingungen, label: Bedingungen, type: string }
   - name: oeffnungszeiten
     label: Öffnungszeiten
     type: file

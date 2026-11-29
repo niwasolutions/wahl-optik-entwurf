@@ -68,13 +68,12 @@ def zeiten_kurz():
 
 # ---------------------------------------------------------------- Navigation (keine Synonyme)
 NAV = [("brillen/", "Brillen"), ("glaeser/", "Gläser"), ("kontaktlinsen/", "Kontaktlinsen"),
-       ("sehtest/", "Sehtest"), ("service/", "Service"), ("angebote/", "Angebote"), ("ueber-uns/", "Über uns"),
+       ("sehtest/", "Sehtest"), ("service/", "Service"), ("ueber-uns/", "Über uns"),
        ("kontakt/", "Kontakt")]
 FUSS_A = [("brillen/", "Brillen und Marken"), ("glaeser/", "Gläser"), ("kontaktlinsen/", "Kontaktlinsen"),
           ("sehtest/", "Sehtest und Augenglasbestimmung"), ("kinderbrillen/", "Kinderbrillen"), ("low-vision/", "Low Vision"),
           ("service/", "Werkstatt und Service")]
-FUSS_B = [("termin/", "Termin anfragen"), ("kontakt/", "Kontakt und Anfahrt"), ("angebote/", "Angebote"),
-          ("ueber-uns/", "Über uns"), ("impressum/", "Impressum"), ("datenschutz/", "Datenschutz"),
+FUSS_B = [("kontakt/", "Kontakt und Anfahrt"), ("ueber-uns/", "Über uns"), ("impressum/", "Impressum"), ("datenschutz/", "Datenschutz"),
           ("barrierefreiheit/", "Barrierefreiheit"), ("sitemap/", "Sitemap")]
 
 
@@ -116,7 +115,7 @@ def hinweis_banner():
 
 
 ENTWURF_OBEN = ("Beispielentwurf von NiWa Solutions zur Ansicht, nicht die offizielle Website von Wahl Optik "
-                "(wahl-optik.de). Gelb markierte Stellen sind Platzhalter. Das Formular sendet nichts.")
+                "(wahl-optik.de). Gelb markierte Stellen sind Platzhalter.")
 
 
 def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
@@ -164,8 +163,8 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
 <header class="nav" id="nav">
   <div class="nav-innen">
     <a class="marke" href="{L("")}"><img src="{pre}assets/logo-siegel.png" width="87" height="132" alt="Wahl Optik, zur Startseite"></a>
-    <nav class="hauptnav collapsed" id="hauptmenue" aria-label="Hauptmenü"><ul>{nav}<li class="nur-menue"><a href="tel:{D["telefon_link"]}">Anrufen: {D["telefon_anzeige"]}</a></li></ul></nav>
-    <a class="pill pill-rot pill-klein nav-termin" href="{L("termin/")}">Termin</a>
+    <nav class="hauptnav collapsed" id="hauptmenue" aria-label="Hauptmenü"><ul>{nav}</ul></nav>
+    <a class="pill pill-rot pill-klein nav-tel" href="tel:{D["telefon_link"]}"><span class="sr-only">Anrufen: </span><span class="nav-tel-wort" aria-hidden="true">Anrufen</span><span class="nav-tel-nr">{D["telefon_anzeige"]}</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden><span class="burger" aria-hidden="true"></span><span class="sr-only">Menü</span></button>
   </div>
 </header>
@@ -185,11 +184,11 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
       <nav aria-labelledby="fuss-a"><h2 id="fuss-a">Brillen und Leistungen</h2><ul>{fa}</ul></nav>
       <nav aria-labelledby="fuss-b"><h2 id="fuss-b">Service und Rechtliches</h2><ul>{fb}</ul></nav>
     </div>
-    <p class="fuss-entwurf">Beispielentwurf von NiWa Solutions, Stand {STAND}. Nicht die offizielle Website von Wahl Optik. Keine Cookies, kein Tracking, keine externen Schriften. Das Formular sendet im Entwurf nichts.</p>
+    <p class="fuss-entwurf">Beispielentwurf von NiWa Solutions, Stand {STAND}. Nicht die offizielle Website von Wahl Optik. Keine Cookies, kein Tracking, keine externen Schriften.</p>
   </div>
 </footer>
 <nav class="aktionsleiste" aria-label="Schnellkontakt">
-  <a class="al-tel" href="tel:{D["telefon_link"]}">Anrufen</a><a class="al-weg" href="{L("kontakt/")}#anfahrt">Anfahrt</a><a class="al-termin" href="{L("termin/")}">Termin</a>
+  <a class="al-tel" href="tel:{D["telefon_link"]}">Jetzt anrufen</a><a class="al-weg" href="{L("kontakt/")}#anfahrt">Anfahrt</a>
 </nav>
 </body>
 </html>

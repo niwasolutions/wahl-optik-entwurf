@@ -45,3 +45,12 @@ Stand 29.11.2026, NiWa Solutions.
 * Startseite gekürzt: Hero, Brillenmode, Leistungen, Beratung und inhabergeführt, Angebote, Besuch. Serviceversprechen und Abschlussband nur noch auf Unterseiten.
 * Dezente Einblendung beim Scrollen nur bei `prefers-reduced-motion: no-preference`. Tests und Screenshots laufen mit reduzierter Bewegung, damit alle Inhalte sichtbar geprüft werden.
 * Mobile Aktionsleiste als schwebende, transluzente Pill (Anrufen, Anfahrt, Termin).
+
+## Runde 4: Logo größer, Telefon statt Online-Termin, ohne Angebote (29.11.2026)
+* Stand davor als Git-Tag `v2-entwurf` gesichert.
+* Logo: Auf wahl-optik.de gibt es nur `logo.png` mit 87 mal 132 Pixel (Theme-Ordner geprüft, keine SVG-, @2x- oder größere Datei, Mediathek ohne Logo-Datei). Ein Banner auf wahl-optik.de zeigt eine größere, aber abweichende Fassung (anderer Rotton, anderer Textstand, Zusatz "Seit 1984"); sie ist deshalb nicht verwendet. Eine SVG-Nachzeichnung ist bewusst unterblieben, weil die Schrift im Siegel nicht sicher bestimmbar ist und eine Nachzeichnung nicht nachweisbar exakt wäre.
+* Darum das Original-PNG, so groß wie vertretbar: Desktop 88 Pixel hoch (bis zur natürlichen Größe bei 1,5-facher Pixeldichte scharf), mobil 66 Pixel (natürliche Größe bei 2-facher Dichte). Das Siegel hängt als Fahne leicht unter die transluzente Leiste, die dafür etwas höher ist. Vektorlogo ist P1 in `docs/platzhalter.md`.
+* Online-Terminvereinbarung gestrichen: Terminformular, Termin-Seite, alle Buttons "Termin vereinbaren", Termin in Navigation und mobiler Leiste. Hauptaufruf ist jetzt "Jetzt anrufen: 07352 4000" (tel:+4973524000), zweiter Aufruf "Anfahrt". Navigation Desktop mit roter Pill "Anrufen: 07352 4000", mobile Leiste "Jetzt anrufen" (rot) und "Anfahrt". Texte nennen "Termine vereinbaren wir gern telefonisch".
+* Datenschutzvorlage: Abschnitt Terminanfrage entfernt, stattdessen Platzhalter zu Anruf und E-Mail.
+* Reiter Angebote komplett entfernt (Seite, Navigation, Startseiten-Abschnitt, Fußzeile, Sitemap, `inhalte/angebote.json`, Pages-CMS-Eintrag, Platzhalter). Begründung: Angebote werden aktuell nicht gepflegt; veraltete Aktionen würden mehr schaden als nützen. JSON-LD war nicht betroffen.
+* Neue Prüfung `a11y-test/links.js`: alle internen Links und Anker, läuft auch in der GitHub Action.

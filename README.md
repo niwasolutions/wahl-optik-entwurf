@@ -5,9 +5,9 @@ Beispielentwurf von NiWa Solutions für Wahl Optik, Marktplatz 37, 88416 Ochsenh
 Vorschau: https://niwasolutions.github.io/wahl-optik-entwurf/
 
 ## Aufbau
-* `generator/` Python-Generator ohne Abhängigkeiten: `kern.py` (Rahmen, Stammdaten, JSON-LD), `sektionen.py` (Bausteine wie Hero, Markenwand, Angebote, Leistungen), `seiten.py` (welche Seite welche Bausteine zeigt), `build.py` (Bau, Prüfung auf Gedankenstriche, Platzhalterliste), `assets/` (CSS, JS, Lato, Logo).
-* `inhalte/` pflegbare Daten (Stammdaten, Öffnungszeiten, Angebote, Marken, Hinweis). `.pages.yml` für Pages CMS.
-* `a11y-test/` axe-core bei 375 und 1280 Pixel, externe Anfragen, Cookies, seitliches Scrollen, Formular und Tastatur. `shot.js` für Screenshots.
+* `generator/` Python-Generator ohne Abhängigkeiten: `kern.py` (Rahmen, Stammdaten, JSON-LD), `sektionen.py` (Bausteine wie Hero, Markenwand, Leistungen), `seiten.py` (welche Seite welche Bausteine zeigt), `build.py` (Bau, Prüfung auf Gedankenstriche, Platzhalterliste), `assets/` (CSS, JS, Lato, Logo).
+* `inhalte/` pflegbare Daten (Stammdaten, Öffnungszeiten, Marken, Hinweis). `.pages.yml` für Pages CMS.
+* `a11y-test/` axe-core bei 375 und 1280 Pixel, externe Anfragen, Cookies, seitliches Scrollen, tote Links und Tastatur. `shot.js` für Screenshots.
 * `docs/` Platzhalterliste und Entscheidungen.
 
 ## Bauen und prüfen

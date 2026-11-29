@@ -32,6 +32,7 @@ jobs:
       - name: Barrierefreiheit prüfen
         working-directory: a11y-test
         run: |
+          node links.js ../site /wahl-optik-entwurf/
           python3 ../generator/serve.py 8770 &
           sleep 2
           export CHROME="$(command -v google-chrome || command -v chromium)"

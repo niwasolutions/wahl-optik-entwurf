@@ -7,8 +7,8 @@ Stand 29.11.2026. Im Browser gelb, gestrichelt, mit "Bitte festlegen" markiert. 
 * Verbindliche Schreibweise: "Wahl Optik" (Impressum, Logo) oder "Optik Wahl" (heutige Seitentitel). Im Entwurf vorerst "Wahl Optik".
 * Rolle von Florentina Wahl im Betrieb und Nennung auf der Website.
 * Familiengeschichte und Babenhausen: was erzählt wird, in welcher Kürze.
-* Angebote: echte Aktionen mit Titel, Preis oder Vorteil, Laufzeit und Bedingungen. Bis dahin Beispielkarten.
-* Online-Terminanfrage ja oder nein, und wohin sie im Echtbetrieb geht (E-Mail, Formulardienst mit Auftragsverarbeitung, Terminsystem). Im Entwurf sendet das Formular nichts.
+* Logo als Vektordatei (SVG oder PDF) bzw. als PNG in mindestens 4-facher Größe. Auf wahl-optik.de gibt es nur logo.png mit 87 mal 132 Pixel; der Entwurf zeigt es bis 88 Pixel hoch, auf hochauflösenden Bildschirmen dadurch leicht weich. Im Banner auf wahl-optik.de steht eine abweichende Fassung mit "Seit 1984"; welche Fassung gilt?
+* Gründungsjahr: Banner auf wahl-optik.de nennt "Seit 1984", der Entwurf nutzt "seit 1989 in Ochsenhausen" (Seite Über uns). Bitte klären, was wo genannt wird.
 * Fotos: Team, Geschäft, Werkstatt, Fassungswand. Nur eigene Fotos mit Rechten und Einwilligung der gezeigten Personen. Keine Stockfotos, keine KI-Bilder.
 * Siegel "Einfach Gut Sehen": gilt die Teilnahme noch, Logo-Datei und Nutzungsbedingungen.
 * Hoster, Datenschutzerklärung und Aufsichtsbehörde für den Echtbetrieb (Rechtstext-Dienst oder Anwalt, keine Rechtsberatung durch NiWa).
@@ -31,8 +31,11 @@ Stand 29.11.2026. Im Browser gelb, gestrichelt, mit "Bitte festlegen" markiert. 
 * Werkstatt: welche Reparaturen, auch für fremd gekaufte Brillen.
 * Kinderbrillen: Kinderkollektionen, Hinweise zur Krankenkasse.
 * Anfahrt: Parken, Bus, Zugang (Stufen, Türbreite), Weg aus Biberach und Laupheim.
-* Antwortzeit auf Anfragen.
-* Logo als Vektordatei (SVG) mit Varianten. Im Entwurf steht das heutige PNG in Originalgröße (87 mal 132 Pixel).
+
+## Bewusst gestrichen (29.11.2026)
+
+* Online-Terminanfrage und Termin-Seite: Termine nur telefonisch, Hauptaufruf ist der Anruf.
+* Angebote: Seite, Startseiten-Abschnitt und Pflege in Pages CMS entfernt, weil aktuell nicht gepflegt.
 
 ## Belegt und im Entwurf verwendet (bitte trotzdem kurz bestätigen)
 
@@ -54,40 +57,36 @@ Stand 29.11.2026. Im Browser gelb, gestrichelt, mit "Bitte festlegen" markiert. 
 6. Foto (mit Rechten und Einwilligung): Alfred Wahl im Geschäft, nur mit Einwilligung
 7. Foto (mit Rechten und Einwilligung): Florentina Wahl, Augenoptikermeisterin, nur mit Einwilligung
 8. Rolle von Florentina Wahl und weitere Teammitglieder mit Name und Rolle, nur mit Einwilligung
-9. Echte Aktion statt Beispiel: Anlass (zum Beispiel Schulstart, Sommer, neue Kollektion), Titel, Preis oder Vorteil, Laufzeit und Bedingungen
-10. Einzugsgebiet bestätigen; Parken in der Nähe und Barrierefreiheit des Eingangs (Stufen, Türbreite)
-11. Google-Bewertung als Text ohne Widget: Schnitt, Anzahl, Stand-Datum und Link, nach Prüfung im Profil selbst
-12. Foto (mit Rechten und Einwilligung): Fassungswand im Geschäft am Marktplatz
-13. Gibt es Sonnenbrillen in Sehstärke und Sportbrillen im Sortiment? Wenn ja, welche Marken und welche Beratung?
-14. Glashersteller bestätigen oder ergänzen
-15. Preis oder Ablauf der Kontaktlinsen-Anpassung und ob ein Termin nötig ist
-16. Wie läuft das Nachbestellen heute: Abholung im Geschäft, Versand, Lieferzeit, Pflegemittel?
-17. Gilt der kostenlose Sehtest ohne Termin weiterhin? Wie lange dauert er ungefähr?
-18. Foto (mit Rechten und Einwilligung): Messplatz für die Augenglasbestimmung
-19. Name oder Art des 3-D-Messsystems und was die Messung für Kundinnen und Kunden besonders macht
-20. Preis des Führerschein-Sehtests und ob ein Termin nötig ist
-21. Foto (mit Rechten und Einwilligung): Kinderkollektion im Regal, ohne erkennbare Kinder
-22. Hinweise zur Kostenübernahme von Kinderbrillen durch die Krankenkasse und welche Kinderkollektionen geführt werden
-23. Wird Myopie-Management angeboten, zum Beispiel spezielle Brillengläser oder Kontaktlinsen für Kinder? Nur nennen, wenn ja.
-24. Dauer der Low-Vision-Beratung, ob ein Termin nötig ist und ob Hausbesuche möglich sind
-25. Welche Reparaturen erledigt die Werkstatt, und gilt das auch für Brillen, die nicht bei Wahl Optik gekauft wurden?
-26. Foto (mit Rechten und Einwilligung): Werkstatt mit Schleifautomat und Arbeitsplatz
-27. Bedingungen der Zufriedenheitsgarantie, zum Beispiel Zeitraum und Umfang
-28. Siegel Einfach Gut Sehen: Gilt die Teilnahme noch? Wenn ja, Logo-Datei, Nutzungsbedingungen und ein Satz, wofür das Siegel steht.
-29. Sind Zufriedenheitsgarantie, Service-Zertifikat und kostenloser Brillen-Check in dieser Form noch aktuell?
-30. Allgemeine Angebotsbedingungen von Wahl Optik, zum Beispiel ob Aktionen kombinierbar sind und ob Preise mit oder ohne Gläser gelten
-31. Aktuelle Rolle von Florentina Wahl im Betrieb und wie sie genannt werden möchte
-32. Weitere Mitarbeiterinnen und Mitarbeiter mit Name, Beruf und Schwerpunkt, nur mit schriftlicher Einwilligung
-33. Foto (mit Rechten und Einwilligung): Teamfoto vor dem Geschäft, nur mit Einwilligung aller Gezeigten
-34. Kurze, verbindliche Fassung der Familiengeschichte: Anfänge der Familie Wahl in Babenhausen, Gründung von Wahl Optik, Eröffnung in Ochsenhausen 1989, Verkauf des Geschäfts in Babenhausen 2022. Bitte festlegen, was erzählt werden soll.
-35. Kurze Anfahrtsbeschreibung aus Biberach und Laupheim, zum Beispiel über welche Straße
-36. Parkmöglichkeiten in der Nähe des Marktplatzes
-37. Nächste Bushaltestelle und Linien
-38. Stufen am Eingang, Türbreite, Hilfe beim Eintreten
-39. Facebook-Seite und Instagram-Konto: vorhanden und gepflegt? Dann nur als Textlink
-40. Soll es eine Online-Terminanfrage geben? Wenn ja: per E-Mail an welche Adresse, über einen Formulardienst mit Auftragsverarbeitung oder über ein Terminsystem?
-41. Antwortzeit, zum Beispiel innerhalb eines Werktags
-42. Verbindliche Schreibweise des Firmennamens: Wahl Optik (Impressum, Logo) oder Optik Wahl (heutige Seitentitel)
-43. Name und Anschrift des Hosters im Echtbetrieb sowie Angaben zu Server-Protokollen
-44. Wohin die Terminanfrage im Echtbetrieb geht, Rechtsgrundlage, Speicherdauer, Auftragsverarbeitung
-45. Zuständige Aufsichtsbehörde (Baden-Württemberg) und weitere Pflichtangaben
+9. Einzugsgebiet bestätigen; Parken in der Nähe und Barrierefreiheit des Eingangs (Stufen, Türbreite)
+10. Google-Bewertung als Text ohne Widget: Schnitt, Anzahl, Stand-Datum und Link, nach Prüfung im Profil selbst
+11. Foto (mit Rechten und Einwilligung): Fassungswand im Geschäft am Marktplatz
+12. Gibt es Sonnenbrillen in Sehstärke und Sportbrillen im Sortiment? Wenn ja, welche Marken und welche Beratung?
+13. Glashersteller bestätigen oder ergänzen
+14. Preis oder Ablauf der Kontaktlinsen-Anpassung und ob ein Termin nötig ist
+15. Wie läuft das Nachbestellen heute: Abholung im Geschäft, Versand, Lieferzeit, Pflegemittel?
+16. Gilt der kostenlose Sehtest ohne Termin weiterhin? Wie lange dauert er ungefähr?
+17. Foto (mit Rechten und Einwilligung): Messplatz für die Augenglasbestimmung
+18. Name oder Art des 3-D-Messsystems und was die Messung für Kundinnen und Kunden besonders macht
+19. Preis des Führerschein-Sehtests und ob ein Termin nötig ist
+20. Foto (mit Rechten und Einwilligung): Kinderkollektion im Regal, ohne erkennbare Kinder
+21. Hinweise zur Kostenübernahme von Kinderbrillen durch die Krankenkasse und welche Kinderkollektionen geführt werden
+22. Wird Myopie-Management angeboten, zum Beispiel spezielle Brillengläser oder Kontaktlinsen für Kinder? Nur nennen, wenn ja.
+23. Dauer der Low-Vision-Beratung, ob ein Termin nötig ist und ob Hausbesuche möglich sind
+24. Welche Reparaturen erledigt die Werkstatt, und gilt das auch für Brillen, die nicht bei Wahl Optik gekauft wurden?
+25. Foto (mit Rechten und Einwilligung): Werkstatt mit Schleifautomat und Arbeitsplatz
+26. Bedingungen der Zufriedenheitsgarantie, zum Beispiel Zeitraum und Umfang
+27. Siegel Einfach Gut Sehen: Gilt die Teilnahme noch? Wenn ja, Logo-Datei, Nutzungsbedingungen und ein Satz, wofür das Siegel steht.
+28. Sind Zufriedenheitsgarantie, Service-Zertifikat und kostenloser Brillen-Check in dieser Form noch aktuell?
+29. Aktuelle Rolle von Florentina Wahl im Betrieb und wie sie genannt werden möchte
+30. Weitere Mitarbeiterinnen und Mitarbeiter mit Name, Beruf und Schwerpunkt, nur mit schriftlicher Einwilligung
+31. Foto (mit Rechten und Einwilligung): Teamfoto vor dem Geschäft, nur mit Einwilligung aller Gezeigten
+32. Kurze, verbindliche Fassung der Familiengeschichte: Anfänge der Familie Wahl in Babenhausen, Gründung von Wahl Optik, Eröffnung in Ochsenhausen 1989, Verkauf des Geschäfts in Babenhausen 2022. Bitte festlegen, was erzählt werden soll.
+33. Kurze Anfahrtsbeschreibung aus Biberach und Laupheim, zum Beispiel über welche Straße
+34. Parkmöglichkeiten in der Nähe des Marktplatzes
+35. Nächste Bushaltestelle und Linien
+36. Stufen am Eingang, Türbreite, Hilfe beim Eintreten
+37. Facebook-Seite und Instagram-Konto: vorhanden und gepflegt? Dann nur als Textlink
+38. Verbindliche Schreibweise des Firmennamens: Wahl Optik (Impressum, Logo) oder Optik Wahl (heutige Seitentitel)
+39. Name und Anschrift des Hosters im Echtbetrieb sowie Angaben zu Server-Protokollen
+40. Umgang mit Daten bei Anruf und E-Mail: Zweck, Rechtsgrundlage und Speicherdauer
+41. Zuständige Aufsichtsbehörde (Baden-Württemberg) und weitere Pflichtangaben

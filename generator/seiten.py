@@ -18,7 +18,7 @@ def kopf(h1, lead, eyebrow, crumbs):
 seite("", "Optiker in Ochsenhausen: Brillen und Sehtest",
       "Wahl Optik am Marktplatz 37 in Ochsenhausen: Markenbrillen, persönliche Beratung, 3-D-Augenglasbestimmung, Führerschein-Sehtest und eigene Werkstatt. Telefon 07352 4000.",
       S.hero_start() + S.marken_wand("./") + S.leistungen_raster("./") + S.abgrenzung()
-      + S.angebote_raster("./") + S.lokal_block("./"))
+      + S.lokal_block("./"))
 
 # Brillen und Marken ----------------------------------------------------------
 C = [("brillen/", "Brillen und Marken")]
@@ -33,7 +33,7 @@ seite("brillen/", "Brillen und Markenfassungen in Ochsenhausen",
           ("Anpassen in der Werkstatt", "Fertigung und Feinanpassung erledigen wir im eigenen Haus, damit die Brille gut sitzt."),
       ]), "Beratung", seite=S.foto("Fassungswand im Geschäft am Marktplatz"))
       + S.text_abschnitt("sonnen-h", "Sonnenbrillen und Sportbrillen", "<p>" + ph("Gibt es Sonnenbrillen in Sehstärke und Sportbrillen im Sortiment? Wenn ja, welche Marken und welche Beratung?") + "</p>", "Sortiment", hell=True)
-      + S.cta_band("../", "Ihre Lieblingsbrille wartet", "Am besten probieren Sie bei uns auf. Mit Termin haben wir ganz in Ruhe Zeit für Sie."), C)
+      + S.cta_band("../", "Ihre Lieblingsbrille wartet", "Am besten probieren Sie bei uns auf. Rufen Sie an, dann nehmen wir uns ganz in Ruhe Zeit für Sie."), C)
 
 # Gläser ---------------------------------------------------------------------
 C = [("glaeser/", "Gläser")]
@@ -46,7 +46,7 @@ seite("glaeser/", "Brillengläser: Gleitsicht, Bildschirm, Einstärken",
           ("Gläser für die Bildschirmarbeit", "Speziell für mittlere und nahe Entfernungen entwickelt, etwa für die Arbeit am Computer. Wir klären mit Ihnen, welchen Sehbereich Sie am Arbeitsplatz brauchen."),
           ("Bifokalgläser", "Zwei Bereiche in einem Glas: oben für die Ferne, unten für die Nähe."),
       ]), "Glasarten", seite="<p>Wir arbeiten mit führenden Glasherstellern zusammen, auf der heutigen Website genannt sind Shamir und Visall. " + ph("Glashersteller bestätigen oder ergänzen") + "</p>")
-      + S.cta_band("../", "Gläser messen wir genau", "Grundlage jeder Brille ist eine fachgerechte Augenglasbestimmung. Vereinbaren Sie einen Termin."), C)
+      + S.cta_band("../", "Gläser messen wir genau", "Grundlage jeder Brille ist eine fachgerechte Augenglasbestimmung. Vereinbaren Sie telefonisch einen Termin."), C)
 
 # Kontaktlinsen ---------------------------------------------------------------
 C = [("kontaktlinsen/", "Kontaktlinsen")]
@@ -65,8 +65,8 @@ seite("kontaktlinsen/", "Kontaktlinsen anpassen in Ochsenhausen",
           ("Mehrstärkenlinsen", "Für Ferne und Nähe in einer Linse, als formstabile oder weiche Linse."),
           ("Austauschlinsen und Tageslinsen", "Werden nach einer festen Zeit ersetzt, von einem Tag bis zu mehreren Monaten. Tageslinsen sind praktisch, wenn Sie Linsen nur gelegentlich tragen."),
       ]), "Auswahl", hell=True)
-      + S.text_abschnitt("nachbestellen-h", "Kontaktlinsen nachbestellen", "<p>Ihre Linsen gehen zur Neige? Rufen Sie uns an unter " + TEL + " oder nutzen Sie die <a href=\"../termin/\">Anfrage</a> und wählen Sie dort Kontaktlinsen nachbestellen.</p><p>" + ph("Wie läuft das Nachbestellen heute: Abholung im Geschäft, Versand, Lieferzeit, Pflegemittel?") + "</p>", "Nachbestellen")
-      + S.cta_band("../", "Kontaktlinsen ausprobieren", "Fragen Sie einen Termin zur Anpassung an oder rufen Sie uns an."), C)
+      + S.text_abschnitt("nachbestellen-h", "Kontaktlinsen nachbestellen", "<p>Ihre Linsen gehen zur Neige? Rufen Sie uns an unter " + TEL + " oder schreiben Sie an " + MAIL + ".</p><p>" + ph("Wie läuft das Nachbestellen heute: Abholung im Geschäft, Versand, Lieferzeit, Pflegemittel?") + "</p>", "Nachbestellen")
+      + S.cta_band("../", "Kontaktlinsen ausprobieren", "Rufen Sie uns an, dann vereinbaren wir einen Termin zur Anpassung."), C)
 
 # Sehtest ----------------------------------------------------------------------
 C = [("sehtest/", "Sehtest und Augenglasbestimmung")]
@@ -76,7 +76,7 @@ seite("sehtest/", "Sehtest und Führerschein-Sehtest in Ochsenhausen",
       + S.text_abschnitt("sehtest-h", "Sehtest bei uns", "<p>Unseren Sehtest machen Sie kostenlos. Bitte bringen Sie Ihre aktuelle Brille mit. Wenn Sie spontan vorbeikommen, testen wir gern auch ohne Termin; für eine ausführliche Beratung reservieren wir Ihnen lieber einen festen Termin.</p><p>" + ph("Gilt der kostenlose Sehtest ohne Termin weiterhin? Wie lange dauert er ungefähr?") + "</p>", "Sehtest", seite=S.foto("Messplatz für die Augenglasbestimmung"))
       + S.text_abschnitt("messung-h", "3-D-Augenglasbestimmung", "<p>Mit einem modernen 3-D-Messsystem ermitteln wir bei der fachgerechten Augenglasbestimmung Ihre genauen Dioptrienwerte. Sie sind die Grundlage für Gläser, mit denen Sie entspannt sehen.</p><p>" + ph("Name oder Art des 3-D-Messsystems und was die Messung für Kundinnen und Kunden besonders macht") + "</p>", "Messung", hell=True)
       + f'<section class="kapitel" aria-labelledby="fuehrerschein"><div class="wrap zwei"><div class="kapitel-kopf"><p class="eyebrow">Führerschein</p><h2 id="fuehrerschein">Sehtest für den Führerschein</h2></div><div class="fliesstext"><p>Wir sind eine amtlich zugelassene Sehteststelle für den Führerschein. Bitte bringen Sie Ihren Personalausweis oder Reisepass mit.</p><p>{ph("Preis des Führerschein-Sehtests und ob ein Termin nötig ist")}</p></div></div></section>'
-      + S.cta_band("../", "Termin für Sehtest und Beratung", "Rufen Sie an oder senden Sie uns eine Terminanfrage. Wir melden uns mit einem Vorschlag."), C)
+      + S.cta_band("../", "Termin telefonisch vereinbaren", "Rufen Sie uns an. Gemeinsam finden wir einen passenden Termin für Sehtest und Beratung."), C)
 
 # Kinderbrillen -------------------------------------------------------------------
 C = [("kinderbrillen/", "Kinderbrillen")]
@@ -89,7 +89,7 @@ seite("kinderbrillen/", "Kinderbrillen in Ochsenhausen",
           ("Früh nachsehen lassen", "Sehen entwickelt sich in den ersten Lebensjahren. Wenn Ihnen etwas auffällt, sprechen Sie uns an oder lassen Sie die Augen in der augenärztlichen Praxis untersuchen."),
       ]), "Kinderbrillen", seite=S.foto("Kinderkollektion im Regal, ohne erkennbare Kinder"))
       + S.text_abschnitt("kasse-h", "Kosten und Krankenkasse", "<p>" + ph("Hinweise zur Kostenübernahme von Kinderbrillen durch die Krankenkasse und welche Kinderkollektionen geführt werden") + "</p><p>" + ph("Wird Myopie-Management angeboten, zum Beispiel spezielle Brillengläser oder Kontaktlinsen für Kinder? Nur nennen, wenn ja.") + "</p>", "Kosten", hell=True)
-      + S.cta_band("../", "Termin für die Kinderbrille", "Planen Sie etwas Zeit ein. Mit Termin können wir uns ganz auf Ihr Kind konzentrieren."), C)
+      + S.cta_band("../", "Termin für die Kinderbrille", "Rufen Sie an und planen Sie etwas Zeit ein. Mit Termin können wir uns ganz auf Ihr Kind konzentrieren."), C)
 
 # Low Vision --------------------------------------------------------------------
 C = [("low-vision/", "Low Vision")]
@@ -102,7 +102,7 @@ seite("low-vision/", "Low Vision: Beratung bei Sehbehinderung",
           ("Vergrößernde Sehhilfen", "Wir passen optische und elektronische Sehhilfen an, zum Beispiel Lupen oder Bildschirmlesegeräte."),
           ("Licht und Hilfsmittel", "Wir informieren über passende Beleuchtung und ergonomische Hilfen für zu Hause."),
       ]), "Beratung", seite="<p>Die Beratung ergänzt die augenärztliche Behandlung, sie ersetzt sie nicht.</p><p>" + ph("Dauer der Low-Vision-Beratung, ob ein Termin nötig ist und ob Hausbesuche möglich sind") + "</p>")
-      + S.cta_band("../", "Termin für eine Low-Vision-Beratung", "Für diese Beratung nehmen wir uns besonders viel Zeit. Bitte vereinbaren Sie einen Termin."), C)
+      + S.cta_band("../", "Termin für eine Low-Vision-Beratung", "Für diese Beratung nehmen wir uns besonders viel Zeit. Bitte vereinbaren Sie telefonisch einen Termin."), C)
 
 # Service ----------------------------------------------------------------------
 C = [("service/", "Werkstatt und Service")]
@@ -116,15 +116,6 @@ seite("service/", "Werkstatt und Service bei Wahl Optik",
           ("Reparaturen", ph("Welche Reparaturen erledigt die Werkstatt, und gilt das auch für Brillen, die nicht bei Wahl Optik gekauft wurden?")),
       ]), "Werkstatt", seite=S.foto("Werkstatt mit Schleifautomat und Arbeitsplatz"))
       + S.service_versprechen("../", kurz=False) + S.cta_band("../"), C)
-
-# Angebote ---------------------------------------------------------------------
-C = [("angebote/", "Angebote")]
-seite("angebote/", "Angebote und Aktionen bei Wahl Optik",
-      "Aktuelle Angebote und Aktionen von Wahl Optik in Ochsenhausen rund um Brillen, Gläser, Sonnenbrillen und Kontaktlinsen.",
-      kopf("Angebote", "Hier finden Sie unsere aktuellen Aktionen. Fragen Sie auch im Geschäft nach, es lohnt sich.", "Angebote", C)
-      + S.angebote_raster("../", startseite=False)
-      + S.text_abschnitt("ang-info-h", "Gut zu wissen", "<p>" + ph("Allgemeine Angebotsbedingungen von Wahl Optik, zum Beispiel ob Aktionen kombinierbar sind und ob Preise mit oder ohne Gläser gelten") + "</p>", "Bedingungen")
-      + S.cta_band("../", "Angebot ansehen und aufsetzen", "Am besten probieren Sie die Aktionsmodelle direkt bei uns."), C)
 
 # Über uns ---------------------------------------------------------------------
 C = [("ueber-uns/", "Über uns")]
@@ -147,9 +138,8 @@ seite("kontakt/", "Kontakt und Anfahrt: Wahl Optik Ochsenhausen",
       + f'''<section class="kapitel" aria-labelledby="erreichen-h"><div class="wrap">
   <h2 id="erreichen-h">So erreichen Sie uns</h2>
   <div class="kontakt-raster">
-    <div><h3>Telefon</h3><p class="gross">{TEL}</p><p class="klein">Fax {D["fax_anzeige"]}</p></div>
+    <div><h3>Telefon</h3><p class="gross">{TEL}</p><p class="klein">Termine vereinbaren wir gern telefonisch.<br>Fax {D["fax_anzeige"]}</p></div>
     <div><h3>E-Mail</h3><p>{MAIL}</p></div>
-    <div><h3>Terminanfrage</h3><p><a href="../termin/">Zum Formular</a></p><p class="klein">Unverbindlich, wir melden uns zurück.</p></div>
     <div><h3>Öffnungszeiten</h3>{zeiten_tabelle()}</div>
   </div>
 </div></section>
@@ -164,42 +154,6 @@ seite("kontakt/", "Kontakt und Anfahrt: Wahl Optik Ochsenhausen",
       ("Online", ph("Facebook-Seite und Instagram-Konto: vorhanden und gepflegt? Dann nur als Textlink")),
   ])}</div>
 </div></section>''' + S.cta_band("../"), C)
-
-# Terminanfrage ---------------------------------------------------------------
-C = [("termin/", "Termin anfragen")]
-ANLIEGEN = ["Sehtest und Brillenberatung", "Kontaktlinsen anpassen", "Kontaktlinsen nachbestellen", "Führerschein-Sehtest", "Kinderbrille", "Low-Vision-Beratung", "Werkstatt oder Service"]
-ZEIT = ["Vormittags", "Nachmittags", "Samstagvormittag", "Egal"]
-radios = "".join(f'<label class="choice" for="an{i}"><input type="radio" id="an{i}" name="anliegen" value="{esc(a)}" aria-describedby="anliegen-err"><span>{a}</span></label>' for i, a in enumerate(ANLIEGEN))
-zeitr = "".join(f'<label class="choice" for="zt{i}"><input type="radio" id="zt{i}" name="zeit" value="{esc(a)}"><span>{a}</span></label>' for i, a in enumerate(ZEIT))
-FORM = f'''<div id="fehler" class="fehler-box" role="alert" tabindex="-1" hidden></div>
-<form id="terminform" class="formular" novalidate>
-  <p class="klein">Pflichtfelder sind mit <span aria-hidden="true">*</span><span class="sr-only">Sternchen</span> markiert.</p>
-  <div class="feld"><label for="name">Name <span aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err"><p class="feld-fehler" id="name-err" hidden></p></div>
-  <fieldset class="feld"><legend>Wie erreichen wir Sie? <span aria-hidden="true">*</span></legend>
-    <p class="klein" id="kontakt-hilfe">Telefon oder E-Mail, eins genügt.</p>
-    <label for="tel">Telefon</label><input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="kontakt-hilfe kontakt-err">
-    <label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="kontakt-hilfe email-err">
-    <p class="feld-fehler" id="kontakt-err" hidden></p><p class="feld-fehler" id="email-err" hidden></p>
-  </fieldset>
-  <fieldset class="feld"><legend>Worum geht es? <span aria-hidden="true">*</span></legend>{radios}<p class="feld-fehler" id="anliegen-err" hidden></p></fieldset>
-  <fieldset class="feld"><legend>Wann passt es Ihnen meistens?</legend>{zeitr}</fieldset>
-  <div class="hp" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-  <div class="feld"><label class="choice" for="ds"><input type="checkbox" id="ds" name="datenschutz" aria-describedby="ds-err"><span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> gelesen und bin einverstanden, dass Wahl Optik mich zur Terminabsprache kontaktiert. <span aria-hidden="true">*</span></span></label><p class="feld-fehler" id="ds-err" hidden></p></div>
-  <button class="pill pill-rot" type="submit">Anfrage prüfen (Entwurf, sendet nichts)</button>
-  <p id="status" class="status" role="status" tabindex="-1"></p>
-</form>'''
-seite("termin/", "Termin anfragen bei Wahl Optik",
-      "Unverbindliche Terminanfrage bei Wahl Optik in Ochsenhausen für Sehtest, Brillenberatung, Kontaktlinsen oder Führerschein-Sehtest. Oder anrufen: 07352 4000.",
-      kopf("Termin anfragen", f"Am schnellsten geht es telefonisch unter {TEL}. Wenn Sie lieber schreiben, senden Sie uns hier eine kurze Anfrage. Wir melden uns mit einem Terminvorschlag.", "Termin", C)
-      + f'''<section class="kapitel" aria-labelledby="form-h"><div class="wrap zwei">
-  <div class="kapitel-kopf">
-    <h2 id="form-h">Ihre Anfrage</h2>
-    <div class="entwurf-box" role="note"><p><strong>Hinweis zum Entwurf:</strong> Dieses Formular sendet nichts. Ihre Eingaben werden weder gespeichert noch übertragen.</p><p>{ph("Soll es eine Online-Terminanfrage geben? Wenn ja: per E-Mail an welche Adresse, über einen Formulardienst mit Auftragsverarbeitung oder über ein Terminsystem?")}</p></div>
-    <p>Die Anfrage ist unverbindlich und noch kein fester Termin. {ph("Antwortzeit, zum Beispiel innerhalb eines Werktags")}</p>
-    <p>Bitte tragen Sie keine Angaben zu Augenerkrankungen ein. Darüber sprechen wir persönlich.</p>
-  </div>
-  <div>{FORM}</div>
-</div></section>''', C)
 
 # Impressum (Angaben aus dem heutigen Impressum, belegt) -------------------------
 C = [("impressum/", "Impressum")]
@@ -226,7 +180,7 @@ seite("datenschutz/", "Datenschutzerklärung (Vorlage)", "Datenschutzhinweise vo
 <h2 id="ds-h">Verantwortlich</h2><p>Wahl Optik, Inhaber Alfred Wahl e.K., {D["strasse"]}, {D["plz"]} {D["ort"]}, Telefon {TEL}, E-Mail {MAIL}</p>
 <h2>Was diese Website tut</h2><p>Diese Website setzt keine Cookies, nutzt kein Tracking, lädt keine Schriften, Karten oder Videos von anderen Anbietern und speichert nichts in Ihrem Browser. Links zu OpenStreetMap und Google Maps öffnen erst nach Ihrem Klick die Website des jeweiligen Anbieters.</p>
 <h2>Hosting</h2><p>{ph("Name und Anschrift des Hosters im Echtbetrieb sowie Angaben zu Server-Protokollen")}</p>
-<h2>Terminanfrage</h2><p>{ph("Wohin die Terminanfrage im Echtbetrieb geht, Rechtsgrundlage, Speicherdauer, Auftragsverarbeitung")}</p>
+<h2>Anruf und E-Mail</h2><p>{ph("Umgang mit Daten bei Anruf und E-Mail: Zweck, Rechtsgrundlage und Speicherdauer")}</p>
 <h2>Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. {ph("Zuständige Aufsichtsbehörde (Baden-Württemberg) und weitere Pflichtangaben")}</p>
 </div></section>''', C)
 
