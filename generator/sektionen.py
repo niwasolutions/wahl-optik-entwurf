@@ -45,8 +45,8 @@ def hero_start():
     return f'''<section class="hero" aria-labelledby="titel">
 <div class="wrap hero-raster">
   <div class="hero-text">
-    <p class="eyebrow eyebrow-hell">Augenoptik am Marktplatz Ochsenhausen</p>
-    <h1 id="titel">Brillen mit Stil.<br><span class="rot">Beratung mit Zeit.</span></h1>
+    <p class="eyebrow eyebrow-hell">Schärfer geht's nicht!</p>
+    <h1 id="titel"><span class="h1-ort">Wahl Optik, Ihr Optiker in Ochsenhausen</span> Brillen mit Stil.<br><span class="rot">Beratung mit Zeit.</span></h1>
     <p class="lead">Ausgesuchte Fassungen, präzise Gläser aus der eigenen Werkstatt und eine Beratung, die sich nach Ihnen richtet. Für Ochsenhausen, Biberach, Laupheim und Umgebung.</p>
     {aktionen("./", hell=True)}
   </div>
@@ -57,6 +57,7 @@ def hero_start():
       <div><dt>Werkstatt</dt><dd>im eigenen Haus</dd></div>
       <div><dt>Sehtest</dt><dd>auch für den Führerschein</dd></div>
     </dl>
+    <p class="hero-ph">{ph("Startbild: eigenes Foto vom Laden am Marktplatz 37, innen oder Werkstatt. Bis dahin diese Fläche ohne Ersatzfoto. Claim Schärfer geht's nicht! von der heutigen Startseite bestätigen.")}</p>
   </div>
 </div>
 </section>'''
@@ -78,18 +79,23 @@ def marken_wand(pre, voll=False):
     for i, x in enumerate(m):
         werbe_check("Marke " + x["name"], x.get("stil"))
         items += f'<li class="marke-kachel m{i % 6}"><span class="m-name">{esc(x["name"])}</span><span class="m-stil">{esc(x.get("stil"))}</span></li>'
-    kopf = "" if voll else f'''<div class="abschnitt-kopf">
+    kopf = '<h2 id="marken-h">Ausgewählte Marken</h2>' if voll else f'''<div class="abschnitt-kopf">
     <p class="eyebrow">Brillenmode</p>
     <h2 id="marken-h">Marken, die man bei uns aufsetzen kann</h2>
     <p>Von zeitlos bis auffällig: Wir zeigen Ihnen, was zu Gesicht, Alltag und Stil passt. Die ganze Auswahl sehen Sie am besten bei uns im Geschäft.</p>
     <p class="mehr"><a href="{pre}brillen/">Brillen und Marken entdecken</a></p>
   </div>'''
+    weitere = lade("marken.json", {}).get("weitere", [])
+    w_html = ""
+    if weitere:
+        w_html = ('<h3 class="weitere-h">Außerdem im Sortiment</h3><ul class="weitere-marken">'
+                  + "".join(f"<li>{esc(n)}</li>" for n in weitere) + "</ul>") if voll else f'<p class="weitere-kurz">Außerdem: {esc(", ".join(weitere[:8]))} und weitere.</p>'
     hinweis = ph("Aktuelle Markenauswahl bestätigen oder ergänzen. Markenlogos nur mit Freigabe der Hersteller; bis dahin als Schriftzug.")
-    attr = 'aria-labelledby="marken-h"' if not voll else 'aria-label="Marken"'
+    attr = 'aria-labelledby="marken-h"'
     return f'''<section class="abschnitt" {attr}>
 <div class="wrap {"" if voll else "raster-2"}">
   {kopf}
-  <div><ul class="marken{" marken-voll" if voll else ""}">{items}</ul><p class="klein">{hinweis}</p></div>
+  <div><ul class="marken{" marken-voll" if voll else ""}">{items}</ul>{w_html}<p class="klein">{hinweis}</p></div>
 </div>
 </section>'''
 
@@ -150,13 +156,13 @@ def abgrenzung():
         ("Zeit für Sie", "Wir nehmen uns Zeit für Ihre Beratung und hören zu, bevor wir Ihnen etwas zeigen."),
     ]
     lis = "".join(f'<li><h3>{t}</h3><p>{b}</p></li>' for t, b in punkte)
-    return f'''<section class="abschnitt abschnitt-dunkel" aria-labelledby="warum-h">
+    return f'''<section class="abschnitt abschnitt-warum" aria-labelledby="warum-h">
 <div class="wrap raster-2">
   <div class="abschnitt-kopf">
-    <p class="eyebrow eyebrow-hell">Warum Wahl Optik</p>
+    <p class="eyebrow">Warum Wahl Optik</p>
     <h2 id="warum-h">Persönlich beraten, im eigenen Haus gefertigt</h2>
     <p>Bei uns beraten Sie die Menschen, die Ihre Brille auch fertigen und anpassen. Vom ersten Gespräch bis zum Service danach.</p>
-    {foto("Florentina und Alfred Wahl im Geschäft, nur mit Einwilligung", "foto-dunkel")}
+    {foto("Florentina und Alfred Wahl im Geschäft, nur mit Einwilligung")}
   </div>
   <ul class="warum">{lis}</ul>
 </div>
@@ -186,7 +192,8 @@ def lokal_block(pre, h_id="besuch-h", titel="Am Marktplatz in Ochsenhausen"):
 <div class="wrap">
   <p class="eyebrow">Besuch</p>
   <h2 id="{h_id}">{titel}</h2>
-  <p class="einleitung">Mitten in der Stadt, gut erreichbar aus Ochsenhausen, Biberach, Laupheim und den Orten im Umkreis. {ph("Parken in der Nähe und Barrierefreiheit des Eingangs (Stufen, Türbreite)")}</p>
+  <p class="einleitung">Mitten in der Stadt, gut erreichbar aus Ochsenhausen, Biberach, Laupheim und den Orten im Umkreis. {ph("Einzugsgebiet bestätigen; Parken in der Nähe und Barrierefreiheit des Eingangs (Stufen, Türbreite)")}</p>
+  <p class="bewertung">{ph("Google-Bewertung als Text ohne Widget: Schnitt, Anzahl, Stand-Datum und Link zum Google-Profil, nach Prüfung im Profil selbst")}</p>
   <div class="kontakt-raster">
     <div><h3>Adresse</h3><address>{ADR}</address><p><a href="{OSM}" rel="noopener">Route mit OpenStreetMap</a> <span class="klein">(externe Website)</span><br><a href="{GMAPS}" rel="noopener">Route mit Google Maps</a> <span class="klein">(externe Website)</span></p></div>
     <div><h3>Öffnungszeiten</h3>{zeiten_tabelle()}</div>
@@ -217,5 +224,16 @@ def text_abschnitt(h_id, titel, inhalt, eyebrow="", hell=False, seite=None):
 <div class="wrap raster-2">
   <div class="abschnitt-kopf">{eb}<h2 id="{h_id}">{titel}</h2>{rechts}</div>
   <div class="fliesstext">{inhalt}</div>
+</div>
+</section>'''
+
+
+def team_teaser(pre):
+    return f'''<section class="abschnitt abschnitt-hell" aria-labelledby="team-kurz-h">
+<div class="wrap raster-2">
+  <div class="abschnitt-kopf"><p class="eyebrow">Team</p><h2 id="team-kurz-h">Die Menschen am Marktplatz</h2>
+  <p>Inhaber ist {esc(D["inhaber_beruf"])} Alfred Wahl. Florentina Wahl ist Augenoptikermeisterin. {ph("Rolle von Florentina Wahl, weitere Teammitglieder mit Name und Rolle, nur mit Einwilligung")}</p>
+  <p class="mehr"><a href="{pre}ueber-uns/">Über uns</a></p></div>
+  <div class="team-fotos">{foto("Alfred Wahl, nur mit Einwilligung")}{foto("Florentina Wahl, nur mit Einwilligung")}</div>
 </div>
 </section>'''

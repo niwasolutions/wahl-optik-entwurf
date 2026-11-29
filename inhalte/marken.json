@@ -1,11 +1,58 @@
 {
- "_quelle": "Belegt: Unterseiten unter https://wahl-optik.de/optik/fassungen/ (29.11.2026). Texte neu formuliert. Ob die Auswahl aktuell und vollständig ist, bestätigt Wahl Optik.",
+ "_quelle": "Belegt: Unterseiten unter https://wahl-optik.de/optik/fassungen/ und Logowand auf der Seite Fassungen (Bilder vom November 2026), abgerufen am 29.11.2026. Texte neu formuliert. Ob die Auswahl aktuell und vollständig ist, bestätigt Wahl Optik.",
  "marken": [
-  {"name": "Emporio Armani", "stil": "Leichte Metall- und Nylonfaser-Elemente, markante Formen, matte Farben."},
-  {"name": "Ray-Ban", "stil": "Seit 1937 eine Marke mit Geschichte, mit zeitlosen Klassikern."},
-  {"name": "Jaguar", "stil": "Details aus Carbon und Holzmaserung, angelehnt an die Formensprache der Sportwagen."},
-  {"name": "Jooly", "stil": "Modische Formen und Farben für Frauen, das ganze Jahr neue Kreationen."},
-  {"name": "Converse", "stil": "Farbstark und leicht, im Streetwear-Stil, aus Metall, Acetat und Gummi."},
-  {"name": "Sea2See", "stil": "Fassungen aus recyceltem Kunststoff, der aus dem Meer gefischt wurde."}
+  {
+   "name": "Emporio Armani",
+   "stil": "Leichte Metall- und Nylonfaser-Elemente, markante Formen, matte Farben."
+  },
+  {
+   "name": "Ray-Ban",
+   "stil": "Seit 1937 eine Marke mit Geschichte, mit zeitlosen Klassikern."
+  },
+  {
+   "name": "Jaguar",
+   "stil": "Details aus Carbon und Holzmaserung, angelehnt an die Formensprache der Sportwagen."
+  },
+  {
+   "name": "Jooly",
+   "stil": "Modische Formen und Farben für Frauen, das ganze Jahr neue Kreationen."
+  },
+  {
+   "name": "Converse",
+   "stil": "Farbstark und leicht, im Streetwear-Stil, aus Metall, Acetat und Gummi."
+  },
+  {
+   "name": "Sea2See",
+   "stil": "Fassungen aus recyceltem Kunststoff, der aus dem Meer gefischt wurde."
+  }
+ ],
+ "weitere": [
+  "Black Foerst",
+  "C-Zone",
+  "Cazal",
+  "Cinque",
+  "CoverMe",
+  "Cubista",
+  "Exalto",
+  "eye Max",
+  "Fysh",
+  "Gloryfy",
+  "Horsefeathers",
+  "Kliik",
+  "Lafont Paris",
+  "Minadi",
+  "Persol",
+  "Prada",
+  "Prague Eyewear",
+  "Roxy",
+  "Roy Robson",
+  "Sea Life",
+  "Sun Optic",
+  "Superflex",
+  "Swiss Eye",
+  "Titanflex",
+  "Vistan",
+  "William Morris London",
+  "Zenzero"
  ]
 }

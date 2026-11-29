@@ -273,3 +273,21 @@ h1,h2,h3{hyphens:auto;-webkit-hyphens:auto}
 .marken{grid-template-columns:1fr}
 @media (min-width:30rem){.marken{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:60rem){.marken-voll{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Runde 2 nach Marktanalyse: Inhalte hell, Schwarz nur Kopf, Startbild, Abschlussband */
+.h1-ort{display:block;font-size:clamp(1.05rem,.95rem + .5vw,1.35rem);font-weight:700;letter-spacing:.02em;color:#e9eaec;margin-bottom:.6rem}
+.hero-ph{margin-top:1.25rem;font-size:1rem}
+.seitenkopf{background:var(--hell);color:var(--tinte);border-bottom:1px solid var(--linie)}
+.seitenkopf .lead{color:var(--tinte)}
+.seitenkopf .eyebrow{color:var(--rot-text)}
+.seitenkopf a{color:var(--rot-text)}
+.seitenkopf :focus-visible{outline-color:var(--schwarz)}
+.brotkrumen li+li::before{color:var(--grau)}
+.abschnitt-warum .warum li{border-top-color:var(--linie)}
+.abschnitt-warum .warum p{color:var(--tinte)}
+.abschnitt-warum .abschnitt-kopf p{color:var(--grau)}
+.weitere-h{margin-top:2rem}
+.weitere-marken{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.75rem}
+.weitere-marken li{font-weight:700;font-size:1.15rem;letter-spacing:.04em;padding:.35rem 0;border-bottom:2px solid var(--linie)}
+.weitere-kurz{color:var(--grau);margin-top:1rem}
+.bewertung{margin-top:-1rem;margin-bottom:2rem}
+.team-fotos{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}

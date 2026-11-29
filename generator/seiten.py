@@ -18,7 +18,7 @@ def kopf(h1, lead, eyebrow, crumbs):
 seite("", "Optiker in Ochsenhausen: Brillen und Sehtest",
       "Wahl Optik am Marktplatz 37 in Ochsenhausen: Markenbrillen, persönliche Beratung, 3-D-Augenglasbestimmung, Führerschein-Sehtest und eigene Werkstatt. Telefon 07352 4000.",
       S.hero_start() + S.kurzinfo_band("./") + S.marken_wand("./") + S.angebote_raster("./")
-      + S.leistungen_raster("./") + S.abgrenzung() + S.service_versprechen("./") + S.lokal_block("./") + S.cta_band("./"))
+      + S.leistungen_raster("./") + S.abgrenzung() + S.team_teaser("./") + S.service_versprechen("./") + S.lokal_block("./") + S.cta_band("./"))
 
 # Brillen und Marken ----------------------------------------------------------
 C = [("brillen/", "Brillen und Marken")]
@@ -45,7 +45,7 @@ seite("glaeser/", "Brillengläser: Gleitsicht, Bildschirm, Einstärken",
           ("Gleitsichtgläser", "Stufenlos scharf in allen Entfernungen, ohne sichtbare Trennkante. Die Qualität der Gläser unterscheidet sich deutlich: Je besser das Glas, desto größer die scharfen Bereiche. Eine genaue Augenglasbestimmung ist hier besonders wichtig."),
           ("Gläser für die Bildschirmarbeit", "Speziell für mittlere und nahe Entfernungen entwickelt, etwa für die Arbeit am Computer. Wir klären mit Ihnen, welchen Sehbereich Sie am Arbeitsplatz brauchen."),
           ("Bifokalgläser", "Zwei Bereiche in einem Glas: oben für die Ferne, unten für die Nähe."),
-      ]), "Glasarten", seite="<p>Wir arbeiten mit führenden Glasherstellern zusammen. " + ph("Namen der Glashersteller, mit denen Wahl Optik arbeitet") + "</p>")
+      ]), "Glasarten", seite="<p>Wir arbeiten mit führenden Glasherstellern zusammen, auf der heutigen Website genannt sind Shamir und Visall. " + ph("Glashersteller bestätigen oder ergänzen") + "</p>")
       + S.cta_band("../", "Gläser messen wir genau", "Grundlage jeder Brille ist eine fachgerechte Augenglasbestimmung. Vereinbaren Sie einen Termin."), C)
 
 # Kontaktlinsen ---------------------------------------------------------------
@@ -65,6 +65,7 @@ seite("kontaktlinsen/", "Kontaktlinsen anpassen in Ochsenhausen",
           ("Mehrstärkenlinsen", "Für Ferne und Nähe in einer Linse, als formstabile oder weiche Linse."),
           ("Austauschlinsen und Tageslinsen", "Werden nach einer festen Zeit ersetzt, von einem Tag bis zu mehreren Monaten. Tageslinsen sind praktisch, wenn Sie Linsen nur gelegentlich tragen."),
       ]), "Auswahl", hell=True)
+      + S.text_abschnitt("nachbestellen-h", "Kontaktlinsen nachbestellen", "<p>Ihre Linsen gehen zur Neige? Rufen Sie uns an unter " + TEL + " oder nutzen Sie die <a href=\"../termin/\">Anfrage</a> und wählen Sie dort Kontaktlinsen nachbestellen.</p><p>" + ph("Wie läuft das Nachbestellen heute: Abholung im Geschäft, Versand, Lieferzeit, Pflegemittel?") + "</p>", "Nachbestellen")
       + S.cta_band("../", "Kontaktlinsen ausprobieren", "Fragen Sie einen Termin zur Anpassung an oder rufen Sie uns an."), C)
 
 # Sehtest ----------------------------------------------------------------------
@@ -87,7 +88,7 @@ seite("kinderbrillen/", "Kinderbrillen in Ochsenhausen",
           ("Sorgfältig anpassen", "Kinderbrillen passen wir besonders genau an, damit sie beim Spielen und in der Schule sicher sitzen."),
           ("Früh nachsehen lassen", "Sehen entwickelt sich in den ersten Lebensjahren. Wenn Ihnen etwas auffällt, sprechen Sie uns an oder lassen Sie die Augen in der augenärztlichen Praxis untersuchen."),
       ]), "Kinderbrillen", seite=S.foto("Kinderkollektion im Regal, ohne erkennbare Kinder"))
-      + S.text_abschnitt("kasse-h", "Kosten und Krankenkasse", "<p>" + ph("Hinweise zur Kostenübernahme von Kinderbrillen durch die Krankenkasse und welche Kinderkollektionen geführt werden") + "</p>", "Kosten", hell=True)
+      + S.text_abschnitt("kasse-h", "Kosten und Krankenkasse", "<p>" + ph("Hinweise zur Kostenübernahme von Kinderbrillen durch die Krankenkasse und welche Kinderkollektionen geführt werden") + "</p><p>" + ph("Wird Myopie-Management angeboten, zum Beispiel spezielle Brillengläser oder Kontaktlinsen für Kinder? Nur nennen, wenn ja.") + "</p>", "Kosten", hell=True)
       + S.cta_band("../", "Termin für die Kinderbrille", "Planen Sie etwas Zeit ein. Mit Termin können wir uns ganz auf Ihr Kind konzentrieren."), C)
 
 # Low Vision --------------------------------------------------------------------
@@ -160,12 +161,13 @@ seite("kontakt/", "Kontakt und Anfahrt: Wahl Optik Ochsenhausen",
       ("Parken", ph("Parkmöglichkeiten in der Nähe des Marktplatzes")),
       ("Bus", ph("Nächste Bushaltestelle und Linien")),
       ("Zugang", ph("Stufen am Eingang, Türbreite, Hilfe beim Eintreten")),
+      ("Online", ph("Facebook-Seite und Instagram-Konto: vorhanden und gepflegt? Dann nur als Textlink")),
   ])}</div>
 </div></section>''' + S.cta_band("../"), C)
 
 # Terminanfrage ---------------------------------------------------------------
 C = [("termin/", "Termin anfragen")]
-ANLIEGEN = ["Sehtest und Brillenberatung", "Kontaktlinsen", "Führerschein-Sehtest", "Kinderbrille", "Low-Vision-Beratung", "Werkstatt oder Service"]
+ANLIEGEN = ["Sehtest und Brillenberatung", "Kontaktlinsen anpassen", "Kontaktlinsen nachbestellen", "Führerschein-Sehtest", "Kinderbrille", "Low-Vision-Beratung", "Werkstatt oder Service"]
 ZEIT = ["Vormittags", "Nachmittags", "Samstagvormittag", "Egal"]
 radios = "".join(f'<label class="choice" for="an{i}"><input type="radio" id="an{i}" name="anliegen" value="{esc(a)}" aria-describedby="anliegen-err"><span>{a}</span></label>' for i, a in enumerate(ANLIEGEN))
 zeitr = "".join(f'<label class="choice" for="zt{i}"><input type="radio" id="zt{i}" name="zeit" value="{esc(a)}"><span>{a}</span></label>' for i, a in enumerate(ZEIT))

@@ -21,3 +21,9 @@ Stand 29.11.2026, NiWa Solutions.
 * Statischer Python-Generator aus dem Projekt Praxis Piller (Rahmen, Platzhalter-Logik, Demo-Formular, axe-Test, Action) übernommen und modular aufgeteilt: kern.py (Rahmen, Daten), sektionen.py (Bausteine), seiten.py (Seitenfolge), build.py (Bau und Prüfungen).
 * Entwurf: noindex, nofollow, robots.txt Disallow, CSP mit form-action 'none', keine Cookies, kein Web Storage, keine externen Anfragen. Karten nur als Link zu OpenStreetMap und Google Maps.
 * JSON-LD Optician und LocalBusiness nur mit belegten Angaben (Name, Adresse, Telefon, Fax, E-Mail, Öffnungszeiten, USt-IdNr.). Keine Bewertungen, keine Geodaten, kein Preisniveau.
+
+## Runde 2 nach der Marktanalyse Optiker DACH (29.11.2026)
+* H1 mit Ort ("Wahl Optik, Ihr Optiker in Ochsenhausen"), belegter Claim "Schärfer geht's nicht!" als Kopfzeile.
+* Inhalte hell: Seitenköpfe und "Warum Wahl Optik" auf Hell, Schwarz nur für Kopfzeile, Startbild, Abschlussband und Fuß.
+* Team-Abschnitt auf der Startseite, Markenliste um die 27 Marken der Logowand ergänzt (als Schriftzug), Glasmarken Shamir und Visall.
+* Neue Platzhalter: Startbild-Foto, Google-Bewertung als Text, Myopie-Management, Kontaktlinsen nachbestellen, Social Media, Einzugsgebiet.
