@@ -89,7 +89,7 @@ def marken_wand(pre, voll=False):
     return f'''<section class="abschnitt" {attr}>
 <div class="wrap {"" if voll else "raster-2"}">
   {kopf}
-  <div><ul class="marken">{items}</ul><p class="klein">{hinweis}</p></div>
+  <div><ul class="marken{" marken-voll" if voll else ""}">{items}</ul><p class="klein">{hinweis}</p></div>
 </div>
 </section>'''
 

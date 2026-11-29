@@ -269,3 +269,7 @@ h1,h2,h3{hyphens:auto;-webkit-hyphens:auto}
 .raster-2>*,.kontakt-raster>*,.hero-raster>*,.cta-raster>*,.fuss-raster>*{min-width:0}
 .ph{overflow-wrap:anywhere}
 .siegel-feld{margin-top:1.5rem}
+/* Markenwand: immer volle Reihen bei sechs Marken */
+.marken{grid-template-columns:1fr}
+@media (min-width:30rem){.marken{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:60rem){.marken-voll{grid-template-columns:repeat(3,minmax(0,1fr))}}
