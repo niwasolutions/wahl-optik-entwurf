@@ -137,7 +137,7 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0e0c0f">
 <title>{esc(title)} | Wahl Optik (Entwurf)</title>
@@ -147,10 +147,12 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:locale" content="de_DE">
 <link rel="preload" href="{pre}assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{pre}assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}assets/style.css">
 <link rel="icon" href="{pre}assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
+<script src="{pre}assets/js-an.js"></script>
 <script src="{pre}assets/site.js" defer></script>
 <script type="application/ld+json">
 {schema_graph(crumbs, extra_schema)}
@@ -163,7 +165,7 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
   <div class="wrap kopf-zeile">
     <a class="marke" href="{L("")}"><img src="{pre}assets/logo-siegel.png" width="87" height="132" alt="Wahl Optik, zur Startseite"></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden><span class="burger" aria-hidden="true"></span>Menü</button>
-    <nav class="hauptnav" id="hauptmenue" aria-label="Hauptmenü"><ul>{nav}<li class="nur-menue"><a href="{L("termin/")}">Termin anfragen</a></li><li class="nur-menue"><a href="tel:{D["telefon_link"]}">Anrufen: {D["telefon_anzeige"]}</a></li></ul></nav>
+    <nav class="hauptnav collapsed" id="hauptmenue" aria-label="Hauptmenü"><ul>{nav}<li class="nur-menue"><a href="{L("termin/")}">Termin anfragen</a></li><li class="nur-menue"><a href="tel:{D["telefon_link"]}">Anrufen: {D["telefon_anzeige"]}</a></li></ul></nav>
     <div class="kopf-aktionen">
       <a class="kopf-tel" href="tel:{D["telefon_link"]}"><span class="sr-only">Anrufen: </span>{D["telefon_anzeige"]}</a>
       <a class="btn btn-rot btn-klein" href="{L("termin/")}">Termin anfragen</a>
