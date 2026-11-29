@@ -33,3 +33,15 @@ Stand 29.11.2026, NiWa Solutions.
 * Rot #FF0000 zusätzlich in der zweiten Zeile der H1 auf Weiß: große Schrift (mindestens 24 px fett), dafür reicht 3:1, erreicht 4,0:1. Für normalen Text bleibt #C40000.
 * Myopie-Management als Leistungskachel nur mit Platzhalter, weil auf wahl-optik.de nicht belegt (Suche nach "Myopie" und "Kurzsicht" ohne Treffer).
 * Angebotsplatzhalter fragen nach dem Anlass (zum Beispiel Schulstart, Sommer, neue Kollektion).
+
+## Design v2, komplett neu aufgebaut (29.11.2026)
+* Anlass: Das bisherige Design (Stand v1, Git-Tag `v1-entwurf`) gefiel nicht. CSS und Layout sind neu geschrieben, Inhalte, Platzhalter, belegte Fakten und Muster der Marktanalyse bleiben.
+* Leitbild: ruhig, hell, zeitlos. Viel Weißraum, große Lato-Typografie (300 für Unterzeilen, 700 für Überschriften, enge Laufweite), kurze Sätze.
+* Flächen: Weiß, Hellgrau #f5f5f7 für Abschnittswechsel, Schwarz nur für den Abschnitt "Persönlich beraten. Im eigenen Haus gefertigt."
+* Rot nur als Akzent: Siegel, Kopfzeilen über Überschriften, feine Links und genau ein Button-Stil (Pill #C40000, Weiß darauf 6,3:1). Auf Schwarz #FF4A4A (6,3:1).
+* Navigation schlank, sticky und transluzent (backdrop-filter), Siegel hängt leicht über die Leiste. Mobil Termin-Pill und Menü als ruhiges Vollbreitenpanel.
+* Bento-Raster für Leistungen, Markenkacheln als typografische Inszenierung (Schriftzüge, keine Logos), große abgerundete Kacheln mit dezentem Schatten.
+* Bildflächen als ruhige Verläufe mit Beschriftung "Foto folgt" statt Fotos. Bewusste Abweichung von der Playbook-Regel "keine Farbverläufe", ausdrücklich gewünscht.
+* Startseite gekürzt: Hero, Brillenmode, Leistungen, Beratung und inhabergeführt, Angebote, Besuch. Serviceversprechen und Abschlussband nur noch auf Unterseiten.
+* Dezente Einblendung beim Scrollen nur bei `prefers-reduced-motion: no-preference`. Tests und Screenshots laufen mit reduzierter Bewegung, damit alle Inhalte sichtbar geprüft werden.
+* Mobile Aktionsleiste als schwebende, transluzente Pill (Anrufen, Anfahrt, Termin).
