@@ -314,3 +314,4 @@ input:focus-visible{outline:2px solid var(--text);outline-offset:1px}
 @media (min-width:68rem){.kontakt-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .zwei h2{font-size:clamp(2rem,1.4rem + 2.2vw,3rem)}
 .choice a,label a,.feld a{text-decoration:underline!important;text-underline-offset:.2em}
+@media (max-width:63.99rem){.hauptnav{background:#fff;min-height:calc(100vh - var(--nav-h))}}
