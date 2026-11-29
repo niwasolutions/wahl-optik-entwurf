@@ -510,3 +510,24 @@ body{padding-bottom:0}
 .marke{z-index:3}
 .anker-karte,.bento-kachel{min-width:0}
 .anker-karte h3,.bento-kachel h3,.anker-karte strong{overflow-wrap:break-word;hyphens:auto}
+
+/* Desktop (breit, Maus): kein schwebender Knopf, Telefon als lesbare Nummer statt roter Knopf. Mobil unverändert. */
+.tel-desk{display:none}
+@media (min-width:64rem) and (hover:hover) and (pointer:fine){
+  .schwebe-tel{display:none!important}
+  .nur-mobil{display:none!important}
+  .nav-tel{background:none!important;color:var(--text)!important;border:0;padding:.4rem .25rem!important;min-height:2.75rem;font-weight:400}
+  .nav-tel:hover{color:var(--rot)!important;text-decoration:underline}
+  .nav-tel .tel-wort{display:none}
+  .tel-cta{background:none!important;color:inherit!important;border:0;padding:.25rem 0!important;font-size:1.5rem;font-weight:400!important;min-height:2.875rem}
+  .tel-cta:hover .tel-nr{text-decoration:underline}
+  .tel-cta .tel-mobil{display:none}
+  .tel-cta .tel-desk{display:inline}
+  .tel-cta .tel-nr{font-weight:700;color:var(--rot)}
+  .dunkel .tel-cta .tel-nr{color:#fff}
+  .tel-cta .tel-icon{color:var(--rot)}
+  .dunkel .tel-cta .tel-icon{color:#fff}
+  .aktionen{align-items:center;gap:1.25rem 2rem}
+  .aktionen-hinweis{display:none}
+  .aktionen{margin-bottom:2.5rem}
+}

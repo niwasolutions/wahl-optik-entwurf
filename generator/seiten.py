@@ -326,7 +326,7 @@ seite("kontakt/", "Kontakt und Anfahrt: Wahl Optik Ochsenhausen",
       + f'''<section class="kapitel" aria-labelledby="erreichen-h"><div class="wrap">
   <h2 id="erreichen-h" class="sr-only">So erreichen Sie uns</h2>
   <div class="kontakt-raster">
-    <div class="kontakt-haupt"><h3>Telefon</h3><p class="riesig"><a class="tel-anker" href="tel:{D["telefon_link"]}">{D["telefon_anzeige"]}</a></p><p class="klein">Termine vereinbaren wir gern telefonisch.<br>Fax {D["fax_anzeige"]}</p>{S.tel_pill()}</div>
+    <div class="kontakt-haupt"><h3>Telefon</h3><p class="riesig"><a class="tel-anker" href="tel:{D["telefon_link"]}">{D["telefon_anzeige"]}</a></p><p class="klein">Termine vereinbaren wir gern telefonisch.<br>Fax {D["fax_anzeige"]}</p>{S.tel_pill(cls="pill-rot nur-mobil")}</div>
     <div><h3>E-Mail</h3><p>{MAIL}</p><p><a href="mailto:ochsenhausen@wahl-optik.de">ochsenhausen@wahl-optik.de</a></p><p class="klein">{ph("Beide Adressen stehen auf wahl-optik.de/kontakt. Welche soll künftig genannt werden?")}</p></div>
     <div><h3>Öffnungszeiten</h3>{zeiten_tabelle()}</div>
   </div>

@@ -57,11 +57,22 @@
 (function () {
   var knopf = document.querySelector('.schwebe-tel');
   if (!knopf || !('IntersectionObserver' in window)) return;
+  // Nur mobil: am Desktop (breit, Maus) ist der Knopf per CSS entfernt, der Beobachter läuft dann nicht.
+  var desktop = window.matchMedia('(min-width:64rem) and (hover:hover) and (pointer:fine)');
+  var io = null;
   var anker = document.querySelectorAll('.tel-anker');
   var sichtbar = new Set();
-  var io = new IntersectionObserver(function (es) {
+  function start() {
+  io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting && e.target.offsetParent !== null) sichtbar.add(e.target); else sichtbar.delete(e.target); });
     knopf.classList.toggle('zeigen', sichtbar.size === 0);
   }, { threshold: 0.6 });
   Array.prototype.forEach.call(anker, function (a) { io.observe(a); });
+  }
+  function pruefen() {
+    if (desktop.matches) { if (io) { io.disconnect(); io = null; sichtbar.clear(); } knopf.classList.remove('zeigen'); }
+    else if (!io) start();
+  }
+  pruefen();
+  if (desktop.addEventListener) desktop.addEventListener('change', pruefen); else if (desktop.addListener) desktop.addListener(pruefen);
 })();

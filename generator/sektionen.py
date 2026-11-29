@@ -56,8 +56,12 @@ def seitenkopf(h1, lead="", eyebrow="", crumbs=None, pre="../", bild=""):
 
 
 def tel_pill(text=None, cls="pill-rot"):
-    t = text or f'Jetzt anrufen: {D["telefon_anzeige"]}'
-    return f'<a class="pill {cls} tel-anker" href="tel:{D["telefon_link"]}">{TEL_ICON}<span>{t}</span></a>'
+    """Mobil roter Anrufknopf. Am Desktop (breit, Maus) gut lesbare Nummer als Textlink, siehe style.css tel-cta."""
+    if text:
+        return f'<a class="pill {cls} tel-anker" href="tel:{D["telefon_link"]}">{TEL_ICON}<span>{text}</span></a>'
+    return (f'<a class="pill {cls} tel-cta tel-anker" href="tel:{D["telefon_link"]}">{TEL_ICON}<span>'
+            f'<span class="tel-mobil">Jetzt anrufen: </span><span class="tel-desk">Termine telefonisch: </span>'
+            f'<span class="tel-nr">{D["telefon_anzeige"]}</span></span></a>')
 
 
 def aktionen(pre, zentriert=False, anfahrt=True, hell=False):
@@ -78,7 +82,7 @@ def anruf(titel, text="", dunkel=False):
     aid = f"anruf-{_ANRUF[0]}"
     return f'''<aside class="anruf-band{d}" aria-labelledby="{aid}"><div class="wrap"><div class="anruf-karte">
   <div class="anruf-inhalt"><p class="anruf-titel" id="{aid}">{titel}</p>{tx}</div>
-  <div class="anruf-aktion">{tel_pill()}<p class="klein">{esc(D["telefon_anzeige"])}, Mo bis Fr 9 bis 13 und 14 bis 18:30 Uhr, Sa 9 bis 13 Uhr</p></div>
+  <div class="anruf-aktion">{tel_pill()}<p class="klein">Mo bis Fr 9 bis 13 und 14 bis 18:30 Uhr, Sa 9 bis 13 Uhr</p></div>
 </div></div></aside>'''
 
 

@@ -1,10 +1,11 @@
 const puppeteer = require('puppeteer-core');
+// Hinweis: Chrome headless meldet pointer:none. Die blink-settings simulieren eine Maus, damit bei 1280 px die Desktop-Variante (hover:hover, pointer:fine) geprüft wird.
 const fs = require('fs');
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const BASE = process.env.BASE || 'http://127.0.0.1:8770/wahl-optik-entwurf/';
 const pages = process.env.PAGES !== undefined ? process.env.PAGES.split(',') : JSON.parse(fs.readFileSync(__dirname + '/seiten.json', 'utf8'));
 (async () => {
-  const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--headless=new'] });
+  const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--headless=new', '--blink-settings=primaryPointerType=4,primaryHoverType=2,availablePointerTypes=4,availableHoverTypes=2'] });
   let total = 0; const report = [];
   const host = new URL(BASE).host;
   for (const w of [375, 1280]) {

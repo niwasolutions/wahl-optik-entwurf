@@ -177,7 +177,7 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
   <div class="nav-innen">
     <a class="marke" href="{L("")}"><img src="{pre}assets/logo-siegel.png" width="87" height="132" alt="Wahl Optik, zur Startseite"></a>
     <nav class="hauptnav collapsed" id="hauptmenue" aria-label="Hauptmenü"><ul>{nav}</ul></nav>
-    <a class="pill pill-rot pill-klein nav-tel tel-anker" href="tel:{D["telefon_link"]}">{TEL_ICON}<span>Anrufen<span class="nav-tel-nr">: {D["telefon_anzeige"]}</span></span></a>
+    <a class="pill pill-rot pill-klein nav-tel tel-anker" href="tel:{D["telefon_link"]}">{TEL_ICON}<span><span class="tel-wort">Anrufen</span><span class="nav-tel-nr"><span class="tel-wort">: </span>{D["telefon_anzeige"]}</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden><span class="burger" aria-hidden="true"></span><span class="sr-only">Menü</span></button>
   </div>
 </header>

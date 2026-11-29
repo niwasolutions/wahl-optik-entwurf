@@ -65,3 +65,4 @@ Stand 29.11.2026, NiWa Solutions.
 * Keine feste Leiste unten. Navigation scrollt mit (nicht klebend). Ein schwebender Anrufknopf unten rechts erscheint nur, wenn kein Telefonlink (Kopf, Bühne, Anrufaufrufe, Kontakt) im Bild ist. Ohne JavaScript erscheint er nie, das Telefon steht dann im Kopf. Reduzierte Bewegung wird beachtet.
 * Anrufaufrufe im Kontext der Abschnitte. Anfahrt nur in der Bühne, im Besuchsblock der Startseite und auf Kontakt.
 * Fotos der alten Seite nur als Bildfläche "Foto von wahl-optik.de, Rechte klären", nicht eingebunden.
+* Nachtrag: Am Desktop (ab 64rem und hover:hover und pointer:fine) gibt es keinen schwebenden Anrufknopf (CSS display:none, Beobachter läuft nur mobil). Kopf zeigt die Nummer als dezenten Textlink, Bühne und Anrufaufrufe zeigen "Termine telefonisch: 07352 4000" groß als tel-Link statt rotem Knopf. Mobil unverändert.
