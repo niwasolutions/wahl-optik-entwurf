@@ -9,7 +9,7 @@ const pages = (process.env.PAGES ?? ',termin/').split(',');
     const pg = await b.newPage(); await pg.setViewport({ width: w, height: w === 375 ? 812 : 900, deviceScaleFactor: 1 });
     await pg.goto(BASE + p, { waitUntil: 'networkidle0' }); await pg.evaluate(() => document.fonts.ready);
     // Fixierte Aktionsleiste für die Ganzseitenaufnahme ans Seitenende setzen
-    await pg.evaluate(() => { const a = document.querySelector('.aktionsleiste'); if (a) a.style.setProperty('position', 'absolute', 'important'); });
+    await pg.evaluate(() => { const a = document.querySelector('.aktionsleiste'); if (a) { document.body.style.position = 'relative'; a.style.setProperty('position', 'absolute', 'important'); } });
     const n = (p.replace(/\/$/, '').replace(/\//g, '-') || 'start') + (w === 375 ? '-mobil-375' : '-desktop-1280') + '.png';
     await pg.screenshot({ path: OUT + '/' + n, fullPage: true }); console.log(n); await pg.close();
   }
