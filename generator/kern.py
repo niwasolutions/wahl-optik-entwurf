@@ -67,7 +67,7 @@ def zeiten_kurz():
 
 
 # ---------------------------------------------------------------- Navigation (keine Synonyme)
-NAV = [("brillen/", "Brillen und Marken"), ("glaeser/", "Gläser"), ("kontaktlinsen/", "Kontaktlinsen"),
+NAV = [("brillen/", "Brillen"), ("glaeser/", "Gläser"), ("kontaktlinsen/", "Kontaktlinsen"),
        ("sehtest/", "Sehtest"), ("service/", "Service"), ("angebote/", "Angebote"), ("ueber-uns/", "Über uns"),
        ("kontakt/", "Kontakt")]
 FUSS_A = [("brillen/", "Brillen und Marken"), ("glaeser/", "Gläser"), ("kontaktlinsen/", "Kontaktlinsen"),
@@ -139,16 +139,16 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0e0c0f">
+<meta name="theme-color" content="#ffffff">
 <title>{esc(title)} | Wahl Optik (Entwurf)</title>
 <meta name="description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)} | Wahl Optik (Entwurf)">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:locale" content="de_DE">
+<link rel="preload" href="{pre}assets/fonts/lato-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{pre}assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}assets/style.css">
 <link rel="icon" href="{pre}assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
@@ -160,16 +160,13 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<aside class="entwurf-hinweis" aria-label="Hinweis zum Entwurf"><div class="wrap"><p>{ENTWURF_OBEN}</p></div></aside>
-<header class="kopf">
-  <div class="wrap kopf-zeile">
+<aside class="entwurf-hinweis" aria-label="Hinweis zum Entwurf"><p>{ENTWURF_OBEN}</p></aside>
+<header class="nav" id="nav">
+  <div class="nav-innen">
     <a class="marke" href="{L("")}"><img src="{pre}assets/logo-siegel.png" width="87" height="132" alt="Wahl Optik, zur Startseite"></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden><span class="burger" aria-hidden="true"></span>Menü</button>
-    <nav class="hauptnav collapsed" id="hauptmenue" aria-label="Hauptmenü"><ul>{nav}<li class="nur-menue"><a href="{L("termin/")}">Termin anfragen</a></li><li class="nur-menue"><a href="tel:{D["telefon_link"]}">Anrufen: {D["telefon_anzeige"]}</a></li></ul></nav>
-    <div class="kopf-aktionen">
-      <a class="kopf-tel" href="tel:{D["telefon_link"]}"><span class="sr-only">Anrufen: </span>{D["telefon_anzeige"]}</a>
-      <a class="btn btn-rot btn-klein" href="{L("termin/")}">Termin anfragen</a>
-    </div>
+    <nav class="hauptnav collapsed" id="hauptmenue" aria-label="Hauptmenü"><ul>{nav}<li class="nur-menue"><a href="tel:{D["telefon_link"]}">Anrufen: {D["telefon_anzeige"]}</a></li></ul></nav>
+    <a class="pill pill-rot pill-klein nav-termin" href="{L("termin/")}">Termin</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden><span class="burger" aria-hidden="true"></span><span class="sr-only">Menü</span></button>
   </div>
 </header>
 {hinweis_banner()}
@@ -177,21 +174,22 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
 {content}
 </main>
 <footer class="fuss">
-  <div class="wrap fuss-raster">
-    <section class="fuss-betrieb" aria-labelledby="fuss-h">
-      <h2 id="fuss-h" class="fuss-name">Wahl Optik</h2>
-      <p>Ihr Augenoptiker am Marktplatz in Ochsenhausen.</p>
-      <address>{ADR}</address>
-      <p>Telefon {TEL}<br>E-Mail {MAIL}</p>
-      <p class="fuss-zeiten">{zeiten_kurz()}</p>
-    </section>
-    <nav aria-labelledby="fuss-a"><h2 id="fuss-a">Brillen und Leistungen</h2><ul>{fa}</ul></nav>
-    <nav aria-labelledby="fuss-b"><h2 id="fuss-b">Service und Rechtliches</h2><ul>{fb}</ul></nav>
+  <div class="fuss-innen">
+    <div class="fuss-raster">
+      <section class="fuss-betrieb" aria-labelledby="fuss-h">
+        <h2 id="fuss-h">Wahl Optik</h2>
+        <address>{ADR}</address>
+        <p>Telefon {TEL}<br>E-Mail {MAIL}</p>
+        <p>{zeiten_kurz()}</p>
+      </section>
+      <nav aria-labelledby="fuss-a"><h2 id="fuss-a">Brillen und Leistungen</h2><ul>{fa}</ul></nav>
+      <nav aria-labelledby="fuss-b"><h2 id="fuss-b">Service und Rechtliches</h2><ul>{fb}</ul></nav>
+    </div>
+    <p class="fuss-entwurf">Beispielentwurf von NiWa Solutions, Stand {STAND}. Nicht die offizielle Website von Wahl Optik. Keine Cookies, kein Tracking, keine externen Schriften. Das Formular sendet im Entwurf nichts.</p>
   </div>
-  <div class="wrap"><p class="fuss-entwurf">Beispielentwurf von NiWa Solutions, Stand {STAND}. Nicht die offizielle Website von Wahl Optik. Keine Cookies, kein Tracking, keine externen Schriften. Das Formular sendet im Entwurf nichts.</p></div>
 </footer>
 <nav class="aktionsleiste" aria-label="Schnellkontakt">
-  <a href="tel:{D["telefon_link"]}">Anrufen</a><a href="{L("termin/")}">Termin</a><a href="{L("kontakt/")}#anfahrt">Anfahrt</a>
+  <a class="al-tel" href="tel:{D["telefon_link"]}">Anrufen</a><a class="al-weg" href="{L("kontakt/")}#anfahrt">Anfahrt</a><a class="al-termin" href="{L("termin/")}">Termin</a>
 </nav>
 </body>
 </html>

@@ -17,8 +17,8 @@ def kopf(h1, lead, eyebrow, crumbs):
 # Startseite ------------------------------------------------------------------
 seite("", "Optiker in Ochsenhausen: Brillen und Sehtest",
       "Wahl Optik am Marktplatz 37 in Ochsenhausen: Markenbrillen, persönliche Beratung, 3-D-Augenglasbestimmung, Führerschein-Sehtest und eigene Werkstatt. Telefon 07352 4000.",
-      S.hero_start() + S.kurzinfo_band("./") + S.marken_wand("./") + S.angebote_raster("./")
-      + S.leistungen_raster("./") + S.abgrenzung() + S.team_teaser("./") + S.service_versprechen("./") + S.lokal_block("./") + S.cta_band("./"))
+      S.hero_start() + S.marken_wand("./") + S.leistungen_raster("./") + S.abgrenzung()
+      + S.angebote_raster("./") + S.lokal_block("./"))
 
 # Brillen und Marken ----------------------------------------------------------
 C = [("brillen/", "Brillen und Marken")]
@@ -75,7 +75,7 @@ seite("sehtest/", "Sehtest und Führerschein-Sehtest in Ochsenhausen",
       kopf("Sehtest und Augenglasbestimmung", "Wie gut sehen Sie wirklich? Eine Verschlechterung kommt oft schleichend. Darum empfiehlt sich ein Sehtest einmal im Jahr, beim Augenoptiker oder in der augenärztlichen Praxis.", "Sehtest", C)
       + S.text_abschnitt("sehtest-h", "Sehtest bei uns", "<p>Unseren Sehtest machen Sie kostenlos. Bitte bringen Sie Ihre aktuelle Brille mit. Wenn Sie spontan vorbeikommen, testen wir gern auch ohne Termin; für eine ausführliche Beratung reservieren wir Ihnen lieber einen festen Termin.</p><p>" + ph("Gilt der kostenlose Sehtest ohne Termin weiterhin? Wie lange dauert er ungefähr?") + "</p>", "Sehtest", seite=S.foto("Messplatz für die Augenglasbestimmung"))
       + S.text_abschnitt("messung-h", "3-D-Augenglasbestimmung", "<p>Mit einem modernen 3-D-Messsystem ermitteln wir bei der fachgerechten Augenglasbestimmung Ihre genauen Dioptrienwerte. Sie sind die Grundlage für Gläser, mit denen Sie entspannt sehen.</p><p>" + ph("Name oder Art des 3-D-Messsystems und was die Messung für Kundinnen und Kunden besonders macht") + "</p>", "Messung", hell=True)
-      + f'<section class="abschnitt" aria-labelledby="fuehrerschein"><div class="wrap raster-2"><div class="abschnitt-kopf"><p class="eyebrow">Führerschein</p><h2 id="fuehrerschein">Sehtest für den Führerschein</h2></div><div class="fliesstext"><p>Wir sind eine amtlich zugelassene Sehteststelle für den Führerschein. Bitte bringen Sie Ihren Personalausweis oder Reisepass mit.</p><p>{ph("Preis des Führerschein-Sehtests und ob ein Termin nötig ist")}</p></div></div></section>'
+      + f'<section class="kapitel" aria-labelledby="fuehrerschein"><div class="wrap zwei"><div class="kapitel-kopf"><p class="eyebrow">Führerschein</p><h2 id="fuehrerschein">Sehtest für den Führerschein</h2></div><div class="fliesstext"><p>Wir sind eine amtlich zugelassene Sehteststelle für den Führerschein. Bitte bringen Sie Ihren Personalausweis oder Reisepass mit.</p><p>{ph("Preis des Führerschein-Sehtests und ob ein Termin nötig ist")}</p></div></div></section>'
       + S.cta_band("../", "Termin für Sehtest und Beratung", "Rufen Sie an oder senden Sie uns eine Terminanfrage. Wir melden uns mit einem Vorschlag."), C)
 
 # Kinderbrillen -------------------------------------------------------------------
@@ -144,7 +144,7 @@ C = [("kontakt/", "Kontakt und Anfahrt")]
 seite("kontakt/", "Kontakt und Anfahrt: Wahl Optik Ochsenhausen",
       "Kontakt zu Wahl Optik: Marktplatz 37, 88416 Ochsenhausen, Telefon 07352 4000, E-Mail info@wahl-optik.de. Öffnungszeiten und Anfahrt.",
       kopf("Kontakt und Anfahrt", "Am schnellsten erreichen Sie uns telefonisch. Oder kommen Sie einfach vorbei.", "Kontakt", C)
-      + f'''<section class="abschnitt" aria-labelledby="erreichen-h"><div class="wrap">
+      + f'''<section class="kapitel" aria-labelledby="erreichen-h"><div class="wrap">
   <h2 id="erreichen-h">So erreichen Sie uns</h2>
   <div class="kontakt-raster">
     <div><h3>Telefon</h3><p class="gross">{TEL}</p><p class="klein">Fax {D["fax_anzeige"]}</p></div>
@@ -153,8 +153,8 @@ seite("kontakt/", "Kontakt und Anfahrt: Wahl Optik Ochsenhausen",
     <div><h3>Öffnungszeiten</h3>{zeiten_tabelle()}</div>
   </div>
 </div></section>
-<section class="abschnitt abschnitt-hell" aria-labelledby="anfahrt"><div class="wrap raster-2">
-  <div class="abschnitt-kopf"><p class="eyebrow">Anfahrt</p><h2 id="anfahrt">Am Marktplatz in Ochsenhausen</h2><address>{ADR}</address>
+<section class="kapitel grau" aria-labelledby="anfahrt"><div class="wrap zwei">
+  <div class="kapitel-kopf"><p class="eyebrow">Anfahrt</p><h2 id="anfahrt">Am Marktplatz in Ochsenhausen</h2><address>{ADR}</address>
   <p><a href="{OSM}" rel="noopener">Route mit OpenStreetMap</a> <span class="klein">(externe Website)</span><br><a href="{GMAPS}" rel="noopener">Route mit Google Maps</a> <span class="klein">(externe Website)</span></p></div>
   <div>{S.liste_linien([
       ("Aus Biberach und Laupheim", "Wahl Optik liegt mitten in Ochsenhausen am Marktplatz. " + ph("Kurze Anfahrtsbeschreibung aus Biberach und Laupheim, zum Beispiel über welche Straße")),
@@ -185,14 +185,14 @@ FORM = f'''<div id="fehler" class="fehler-box" role="alert" tabindex="-1" hidden
   <fieldset class="feld"><legend>Wann passt es Ihnen meistens?</legend>{zeitr}</fieldset>
   <div class="hp" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
   <div class="feld"><label class="choice" for="ds"><input type="checkbox" id="ds" name="datenschutz" aria-describedby="ds-err"><span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> gelesen und bin einverstanden, dass Wahl Optik mich zur Terminabsprache kontaktiert. <span aria-hidden="true">*</span></span></label><p class="feld-fehler" id="ds-err" hidden></p></div>
-  <button class="btn btn-rot" type="submit">Anfrage prüfen (Entwurf, sendet nichts)</button>
+  <button class="pill pill-rot" type="submit">Anfrage prüfen (Entwurf, sendet nichts)</button>
   <p id="status" class="status" role="status" tabindex="-1"></p>
 </form>'''
 seite("termin/", "Termin anfragen bei Wahl Optik",
       "Unverbindliche Terminanfrage bei Wahl Optik in Ochsenhausen für Sehtest, Brillenberatung, Kontaktlinsen oder Führerschein-Sehtest. Oder anrufen: 07352 4000.",
       kopf("Termin anfragen", f"Am schnellsten geht es telefonisch unter {TEL}. Wenn Sie lieber schreiben, senden Sie uns hier eine kurze Anfrage. Wir melden uns mit einem Terminvorschlag.", "Termin", C)
-      + f'''<section class="abschnitt" aria-labelledby="form-h"><div class="wrap raster-2">
-  <div class="abschnitt-kopf">
+      + f'''<section class="kapitel" aria-labelledby="form-h"><div class="wrap zwei">
+  <div class="kapitel-kopf">
     <h2 id="form-h">Ihre Anfrage</h2>
     <div class="entwurf-box" role="note"><p><strong>Hinweis zum Entwurf:</strong> Dieses Formular sendet nichts. Ihre Eingaben werden weder gespeichert noch übertragen.</p><p>{ph("Soll es eine Online-Terminanfrage geben? Wenn ja: per E-Mail an welche Adresse, über einen Formulardienst mit Auftragsverarbeitung oder über ein Terminsystem?")}</p></div>
     <p>Die Anfrage ist unverbindlich und noch kein fester Termin. {ph("Antwortzeit, zum Beispiel innerhalb eines Werktags")}</p>
@@ -204,7 +204,7 @@ seite("termin/", "Termin anfragen bei Wahl Optik",
 # Impressum (Angaben aus dem heutigen Impressum, belegt) -------------------------
 C = [("impressum/", "Impressum")]
 seite("impressum/", "Impressum", "Impressum von Wahl Optik, Inhaber Alfred Wahl e.K., Marktplatz 37, 88416 Ochsenhausen.",
-      kopf("Impressum", "", "Rechtliches", C) + f'''<section class="abschnitt" aria-labelledby="imp-h"><div class="wrap fliesstext schmal">
+      kopf("Impressum", "", "Rechtliches", C) + f'''<section class="kapitel" aria-labelledby="imp-h"><div class="wrap fliesstext schmal">
 <p class="entwurf-box">Angaben übernommen aus dem heutigen Impressum auf wahl-optik.de (Stand 29.11.2026). Vor dem Livegang rechtlich prüfen lassen. Keine Rechtsberatung.</p>
 <h2 id="imp-h">Angaben nach § 5 DDG</h2>
 <p>Wahl Optik<br>Inhaber: Alfred Wahl e.K.<br>{ADR}</p>
@@ -221,7 +221,7 @@ seite("impressum/", "Impressum", "Impressum von Wahl Optik, Inhaber Alfred Wahl 
 # Datenschutz (Vorlage) --------------------------------------------------------
 C = [("datenschutz/", "Datenschutz")]
 seite("datenschutz/", "Datenschutzerklärung (Vorlage)", "Datenschutzhinweise von Wahl Optik, Ochsenhausen. Entwurf als Vorlage.",
-      kopf("Datenschutz", "", "Rechtliches", C) + f'''<section class="abschnitt" aria-labelledby="ds-h"><div class="wrap fliesstext schmal">
+      kopf("Datenschutz", "", "Rechtliches", C) + f'''<section class="kapitel" aria-labelledby="ds-h"><div class="wrap fliesstext schmal">
 <p class="entwurf-box">Vorlage für den Entwurf, keine Rechtsberatung. Die endgültige Erklärung prüft ein Rechtstext-Dienst, der Berufsverband oder eine Anwältin bzw. ein Anwalt.</p>
 <h2 id="ds-h">Verantwortlich</h2><p>Wahl Optik, Inhaber Alfred Wahl e.K., {D["strasse"]}, {D["plz"]} {D["ort"]}, Telefon {TEL}, E-Mail {MAIL}</p>
 <h2>Was diese Website tut</h2><p>Diese Website setzt keine Cookies, nutzt kein Tracking, lädt keine Schriften, Karten oder Videos von anderen Anbietern und speichert nichts in Ihrem Browser. Links zu OpenStreetMap und Google Maps öffnen erst nach Ihrem Klick die Website des jeweiligen Anbieters.</p>
@@ -233,7 +233,7 @@ seite("datenschutz/", "Datenschutzerklärung (Vorlage)", "Datenschutzhinweise vo
 # Barrierefreiheit ---------------------------------------------------------------
 C = [("barrierefreiheit/", "Barrierefreiheit")]
 seite("barrierefreiheit/", "Erklärung zur Barrierefreiheit", "So ist die Website von Wahl Optik barrierearm gestaltet und so erreichen Sie uns bei Problemen.",
-      kopf("Barrierefreiheit", "Wir möchten, dass alle diese Website gut nutzen können.", "Barrierefreiheit", C) + f'''<section class="abschnitt" aria-labelledby="bf-h"><div class="wrap fliesstext schmal">
+      kopf("Barrierefreiheit", "Wir möchten, dass alle diese Website gut nutzen können.", "Barrierefreiheit", C) + f'''<section class="kapitel" aria-labelledby="bf-h"><div class="wrap fliesstext schmal">
 <h2 id="bf-h">Was wir umgesetzt haben</h2>
 <p>Die Website richtet sich nach den Web Content Accessibility Guidelines 2.2, Stufe AA. Sie lässt sich mit der Tastatur bedienen, hat gut lesbare Schrift ab 18 Pixel, ausreichende Kontraste und funktioniert bis 320 Pixel Breite ohne seitliches Scrollen. Die Markenfarbe Rot nutzen wir für Text nur in einem dunkleren Ton, damit der Kontrast ausreicht.</p>
 <p>Geprüft wurde automatisch mit axe-core bei 375 und 1280 Pixel Breite. Eine Prüfung mit Screenreadern steht noch aus.</p>
@@ -245,5 +245,5 @@ C = [("sitemap/", "Sitemap")]
 from kern import NAV, FUSS_A, FUSS_B
 _alle = list(dict.fromkeys(NAV + FUSS_A + FUSS_B))
 seite("sitemap/", "Sitemap", "Alle Seiten der Website von Wahl Optik in Ochsenhausen im Überblick.",
-      kopf("Sitemap", "", "Übersicht", C) + '<section class="abschnitt" aria-label="Alle Seiten"><div class="wrap"><ul class="sitemap"><li><a href="../">Startseite</a></li>'
+      kopf("Sitemap", "", "Übersicht", C) + '<section class="kapitel" aria-label="Alle Seiten"><div class="wrap"><ul class="sitemap"><li><a href="../">Startseite</a></li>'
       + "".join(f'<li><a href="../{p}">{n}</a></li>' for p, n in _alle) + "</ul></div></section>", C)

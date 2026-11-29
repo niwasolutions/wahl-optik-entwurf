@@ -9,7 +9,7 @@ const pages = process.env.PAGES !== undefined ? process.env.PAGES.split(',') : [
   const host = new URL(BASE).host;
   for (const w of [375, 1280]) {
     for (const p of pages) {
-      const page = await browser.newPage();
+      const page = await browser.newPage(); await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.setViewport({ width: w, height: 900 }); if (w === 1280) await page.setBypassCSP(true);
       const ext = []; const consoleErr = [];
       page.on('request', r => { const u = new URL(r.url()); if (u.host !== host && !u.protocol.startsWith('data')) ext.push(r.url()); });
@@ -26,7 +26,7 @@ const pages = process.env.PAGES !== undefined ? process.env.PAGES.split(',') : [
     }
   }
   // Formular-Test
-  const page = await browser.newPage();
+  const page = await browser.newPage(); await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await page.setViewport({ width: 375, height: 900 });
   await page.goto(BASE + 'termin/', { waitUntil: 'networkidle0' });
   await page.click('button[type=submit]');
