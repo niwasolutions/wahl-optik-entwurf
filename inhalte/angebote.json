@@ -1,0 +1,9 @@
+{
+ "_hinweis": "Pflegbar im Pages CMS. Leere Felder erscheinen im Entwurf als Platzhalter. Nur echte, zeitlich begrenzte Aktionen mit Bedingungen eintragen.",
+ "einleitung": "",
+ "angebote": [
+  {"aktiv": true, "titel": "", "text": "", "gueltig_bis": "", "bedingungen": "", "beispiel": "Beispiel: Komplettbrille zum Paketpreis"},
+  {"aktiv": true, "titel": "", "text": "", "gueltig_bis": "", "bedingungen": "", "beispiel": "Beispiel: Sonnenbrille in Sehstärke"},
+  {"aktiv": true, "titel": "", "text": "", "gueltig_bis": "", "bedingungen": "", "beispiel": "Beispiel: Neue Kollektion zum Kennenlernen"}
+ ]
+}

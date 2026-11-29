@@ -1,0 +1,64 @@
+# Redaktionsbereich (Pages CMS, https://app.pagescms.org) für den Entwurf Wahl Optik.
+# Nur Alltagsinhalte sind pflegbar: Angebote, Öffnungszeiten, Marken, Hinweisbanner.
+# Design, Barrierefreiheit, Impressum und Datenschutz bleiben im Code. Im Entwurf noch nicht eingerichtet.
+settings:
+  commit:
+    templates:
+      create: "Inhalt angelegt: {path} (Pages CMS)"
+      update: "Inhalt geändert: {path} (Pages CMS)"
+content:
+  - name: angebote
+    label: Angebote und Aktionen
+    type: file
+    path: inhalte/angebote.json
+    format: json
+    fields:
+      - name: einleitung
+        label: Einleitungssatz (optional)
+        type: string
+      - name: angebote
+        label: Aktionen
+        type: object
+        list: true
+        fields:
+          - { name: aktiv, label: Anzeigen, type: boolean, default: true }
+          - { name: titel, label: Titel, type: string }
+          - { name: text, label: Kurzbeschreibung mit Preis oder Vorteil, type: text }
+          - { name: gueltig_bis, label: Gültig bis, type: string, description: "zum Beispiel 31.12.2026" }
+          - { name: bedingungen, label: Bedingungen, type: string }
+  - name: oeffnungszeiten
+    label: Öffnungszeiten
+    type: file
+    path: inhalte/oeffnungszeiten.json
+    format: json
+    fields:
+      - name: zeilen
+        label: Zeiten
+        type: object
+        list: true
+        fields:
+          - { name: tage, label: Tage, type: string }
+          - { name: zeiten, label: Zeiten, type: string, description: "mit bis schreiben, zum Beispiel 9 bis 13 Uhr" }
+      - { name: zusatz, label: Zusatzhinweis, type: string }
+  - name: marken
+    label: Marken
+    type: file
+    path: inhalte/marken.json
+    format: json
+    fields:
+      - name: marken
+        label: Marken
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Markenname, type: string }
+          - { name: stil, label: Ein Satz zum Stil, type: string }
+  - name: hinweis
+    label: Hinweisbanner (Urlaub, Schließung)
+    type: file
+    path: inhalte/hinweis.json
+    format: json
+    fields:
+      - { name: aktiv, label: Banner anzeigen, type: boolean, default: false }
+      - { name: text, label: Text, type: string }
+      - { name: bis, label: Anzeigen bis, type: date, options: { format: yyyy-MM-dd } }

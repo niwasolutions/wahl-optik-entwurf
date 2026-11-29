@@ -1,0 +1,11 @@
+{
+ "_quelle": "Belegt: Unterseiten unter https://wahl-optik.de/optik/fassungen/ (29.11.2026). Texte neu formuliert. Ob die Auswahl aktuell und vollständig ist, bestätigt Wahl Optik.",
+ "marken": [
+  {"name": "Emporio Armani", "stil": "Leichte Metall- und Nylonfaser-Elemente, markante Formen, matte Farben."},
+  {"name": "Ray-Ban", "stil": "Seit 1937 eine Marke mit Geschichte, mit zeitlosen Klassikern."},
+  {"name": "Jaguar", "stil": "Details aus Carbon und Holzmaserung, angelehnt an die Formensprache der Sportwagen."},
+  {"name": "Jooly", "stil": "Modische Formen und Farben für Frauen, das ganze Jahr neue Kreationen."},
+  {"name": "Converse", "stil": "Farbstark und leicht, im Streetwear-Stil, aus Metall, Acetat und Gummi."},
+  {"name": "Sea2See", "stil": "Fassungen aus recyceltem Kunststoff, der aus dem Meer gefischt wurde."}
+ ]
+}

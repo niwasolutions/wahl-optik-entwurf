@@ -1,0 +1,8 @@
+{
+ "_quelle": "Belegt: Fußzeile und Kontaktseite wahl-optik.de, gleichlautend im öffentlichen Ortsverzeichnis zum Google-Eintrag (29.11.2026)",
+ "zeilen": [
+  {"tage": "Montag bis Freitag", "zeiten": "9 bis 13 Uhr und 14 bis 18:30 Uhr", "schema": [["Monday","Tuesday","Wednesday","Thursday","Friday"], [["09:00","13:00"],["14:00","18:30"]]]},
+  {"tage": "Samstag", "zeiten": "9 bis 13 Uhr", "schema": [["Saturday"], [["09:00","13:00"]]]}
+ ],
+ "zusatz": ""
+}

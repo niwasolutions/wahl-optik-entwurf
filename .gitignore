@@ -1,0 +1,9 @@
+site/
+_site/
+__pycache__/
+*.pyc
+node_modules/
+a11y-test/axe-*.json
+a11y-test/*.png
+*.log
+.env*
